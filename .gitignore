@@ -43,3 +43,7 @@ yarn-error.log*
 next-env.d.ts
 
 .neon
+
+# Database backups
+sundarban_luxury_backup.sql
+*backup.sql
