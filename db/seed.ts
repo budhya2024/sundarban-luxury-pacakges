@@ -1,10 +1,9 @@
 import { config } from "dotenv";
 config({ path: ".env.local" });
-import { neon } from "@neondatabase/serverless";
-import { drizzle } from "drizzle-orm/neon-http";
 import * as bcrypt from "bcryptjs";
 import { eq } from "drizzle-orm";
 import * as schema from "./schema";
+import { db } from "./index";
 import { blogPosts as defaultBlogPosts } from "../lib/blog-data";
 import {
   initialAdminContactGeneralInfo,
@@ -17,14 +16,7 @@ import {
 
 
 async function seed() {
-  const connectionString = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;
-  if (!connectionString) {
-    throw new Error("DATABASE_URL is missing!");
-  }
-
-  console.log("🌱 Starting Neon Database Seed...");
-  const client = neon(connectionString);
-  const db = drizzle(client, { schema });
+  console.log("🌱 Starting Database Seed...");
 
   // 1. Seed Admin User
   const existingAdmin = await db
