@@ -309,6 +309,8 @@ function WordPressBlogEditorContent() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [isSaved, setIsSaved] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  // Synchronous guard against double-submits (state updates are async, a ref is not)
+  const submittingRef = useRef(false);
   const [isLoadingPost, setIsLoadingPost] = useState(Boolean(editSlug));
 
   // History states for Undo / Redo
@@ -781,7 +783,7 @@ function WordPressBlogEditorContent() {
 
   // Save/Publish Post via API + Context
   const handleSaveOrPublish = async (postStatus: "Published" | "Draft" = status === "Draft" ? "Draft" : "Published") => {
-    if (isSubmitting) return;
+    if (submittingRef.current) return;
 
     if (!title.trim()) {
       showToast("Please provide an article title before saving.", "danger");
@@ -809,6 +811,7 @@ function WordPressBlogEditorContent() {
       metaDescription: metaDescription || excerpt,
     };
 
+    submittingRef.current = true;
     setIsSubmitting(true);
 
     try {
@@ -835,12 +838,14 @@ function WordPressBlogEditorContent() {
       }
 
       setIsSaved(true);
+      // Keep the buttons locked while navigating away; re-enabling them here let a
+      // second click POST the same article again before the route change finished.
       router.push("/admin/blog");
       router.refresh();
     } catch (err: any) {
       console.error("Save blog post error:", err);
       showToast(err?.message || "Failed to save article to server", "danger");
-    } finally {
+      submittingRef.current = false;
       setIsSubmitting(false);
     }
   };
