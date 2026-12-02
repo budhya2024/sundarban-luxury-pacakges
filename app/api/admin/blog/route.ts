@@ -82,8 +82,15 @@ export async function POST(req: NextRequest) {
       .where(eq(blogPosts.slug, finalSlug))
       .limit(1);
 
+    // Reject instead of silently renaming: a repeated submit of the same article
+    // used to get a random suffix and be saved as a duplicate post.
     if (existing.length > 0) {
-      finalSlug = `${finalSlug}-${Math.floor(100 + Math.random() * 900)}`;
+      return NextResponse.json(
+        {
+          error: `An article with the URL slug "${finalSlug}" already exists. Change the slug or edit the existing article.`,
+        },
+        { status: 409 }
+      );
     }
 
     const formattedDate =
