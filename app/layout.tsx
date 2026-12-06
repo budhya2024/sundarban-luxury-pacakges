@@ -288,6 +288,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           name="google-site-verification"
           content="ZB58AbxPxUoxGQkSUgmlus0ml84nt0MkAAeH680uc0s"
         />
+        <meta
+          name="p:domain_verify"
+          content="6faf32155c2695fc41677517affa8fb5"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

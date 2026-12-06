@@ -8,9 +8,6 @@ import { useAdmin } from "@/context/AdminContext";
 
 // Import Swiper styles
 import "swiper/css";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-
 interface SpecialDish {
   id: string;
   name: string;
@@ -104,8 +101,6 @@ export function TourMenuSection() {
       className="relative py-8 md:py-16 bg-secondary/10 text-foreground overflow-hidden"
     >
 
-
-
       <div className="container relative z-10">
         {/* Centered Header Section */}
         <div className="sec-header">
@@ -134,26 +129,26 @@ export function TourMenuSection() {
             breakpoints={{
               480: {
                 slidesPerView: 1.3,
-                spaceBetween: 16,
+
               },
               640: {
                 slidesPerView: 2.2,
-                spaceBetween: 20,
+
               },
               1024: {
                 slidesPerView: 3.2,
-                spaceBetween: 24,
+
               },
               1280: {
                 slidesPerView: 4.2,
-                spaceBetween: 24,
+
               },
             }}
             className=""
           >
             {dishes.map((dish) => (
               <SwiperSlide key={dish.id} className="h-auto">
-                <div className="group relative flex flex-col justify-between h-full bg-white border border-border hover:border-secondary transition-all duration-300  overflow-hidden rounded-lg">
+                <div className="group relative flex flex-col justify-between h-full bg-white border border-border hover:border-secondary transition-all duration-300  overflow-hidden rounded-xl">
                   <div>
                     {/* Dish Image */}
                     <div className="relative h-52 md:h-60 w-full overflow-hidden bg-slate-200">
@@ -180,16 +175,6 @@ export function TourMenuSection() {
                     </div>
                   </div>
 
-                  {/* Included in package footer */}
-                  <div className="px-4 pb-4 sm:px-5 sm:pb-5 pt-0">
-                    <Link href="/packages"
-
-                      className="btn btn-secondary w-full !text-xs !py-2 font-bold  shadow-xs flex items-center justify-center gap-1.5"
-                    >
-                      <span>View all package</span>
-                      <ArrowRight size={16} />
-                    </Link>
-                  </div>
                 </div>
               </SwiperSlide>
             ))}

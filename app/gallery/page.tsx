@@ -9,18 +9,16 @@ import {
   ChevronRight,
   Maximize2,
   Camera,
-  Sparkles,
   Loader2,
 } from "lucide-react";
 import { useAdmin } from "@/context/AdminContext";
 import { AdminGalleryItem } from "@/lib/admin-data";
 
-const INITIAL_BATCH_SIZE = 8;
+const INITIAL_BATCH_SIZE = 12;
 const BATCH_LOAD_SIZE = 8;
 
 export default function GalleryPage() {
-  const { galleryItems, contactGeneralInfo, pageContents } = useAdmin();
-  const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const { galleryItems, pageContents } = useAdmin();
   const [activeImageId, setActiveImageId] = useState<string | null>(null);
   const [liveItems, setLiveItems] = useState<AdminGalleryItem[]>([]);
   const [hasFetchedLive, setHasFetchedLive] = useState<boolean>(false);
@@ -56,39 +54,16 @@ export default function GalleryPage() {
     return itemsToUse.filter((g) => g.status === "Active");
   }, [itemsToUse]);
 
-  // Extract unique categories
-  const categories = useMemo(() => {
-    const cats = new Set<string>();
-    cats.add("All");
-    activeItems.forEach((item) => {
-      if (item.category) {
-        cats.add(item.category);
-      }
-    });
-    return Array.from(cats);
-  }, [activeItems]);
-
-  // Filter items by category
-  const filteredItems = useMemo(() => {
-    if (selectedCategory === "All") return activeItems;
-    return activeItems.filter((item) => item.category === selectedCategory);
-  }, [activeItems, selectedCategory]);
-
-  // Reset visible count when selected category changes
-  useEffect(() => {
-    setVisibleCount(INITIAL_BATCH_SIZE);
-  }, [selectedCategory]);
-
-  const hasMore = visibleCount < filteredItems.length;
+  const hasMore = visibleCount < activeItems.length;
 
   const loadMore = useCallback(() => {
     if (isLoadingMore || !hasMore) return;
     setIsLoadingMore(true);
     setTimeout(() => {
-      setVisibleCount((prev) => Math.min(prev + BATCH_LOAD_SIZE, filteredItems.length));
+      setVisibleCount((prev) => Math.min(prev + BATCH_LOAD_SIZE, activeItems.length));
       setIsLoadingMore(false);
     }, 350);
-  }, [isLoadingMore, hasMore, filteredItems.length]);
+  }, [isLoadingMore, hasMore, activeItems.length]);
 
   // Intersection Observer for Infinite Scroll
   useEffect(() => {
@@ -119,26 +94,26 @@ export default function GalleryPage() {
   }, [hasMore, isLoadingMore, loadMore]);
 
   const visibleItems = useMemo(() => {
-    return filteredItems.slice(0, visibleCount);
-  }, [filteredItems, visibleCount]);
+    return activeItems.slice(0, visibleCount);
+  }, [activeItems, visibleCount]);
 
   // Lightbox handlers
-  const activeIndex = filteredItems.findIndex((img) => img.id === activeImageId);
-  const activeImage = activeIndex !== -1 ? filteredItems[activeIndex] : null;
+  const activeIndex = activeItems.findIndex((img) => img.id === activeImageId);
+  const activeImage = activeIndex !== -1 ? activeItems[activeIndex] : null;
 
   const handleNext = useCallback(() => {
     if (activeIndex !== -1) {
-      const nextIndex = (activeIndex + 1) % filteredItems.length;
-      setActiveImageId(filteredItems[nextIndex].id);
+      const nextIndex = (activeIndex + 1) % activeItems.length;
+      setActiveImageId(activeItems[nextIndex].id);
     }
-  }, [activeIndex, filteredItems]);
+  }, [activeIndex, activeItems]);
 
   const handlePrev = useCallback(() => {
     if (activeIndex !== -1) {
-      const prevIndex = (activeIndex - 1 + filteredItems.length) % filteredItems.length;
-      setActiveImageId(filteredItems[prevIndex].id);
+      const prevIndex = (activeIndex - 1 + activeItems.length) % activeItems.length;
+      setActiveImageId(activeItems[prevIndex].id);
     }
-  }, [activeIndex, filteredItems]);
+  }, [activeIndex, activeItems]);
 
   const handleClose = useCallback(() => {
     setActiveImageId(null);
@@ -195,44 +170,19 @@ export default function GalleryPage() {
         </div>
       </section>
 
-      {/* 2. GALLERY GRID */}
-      <section className="py-10 md:py-16">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Category Filter Pills – clean horizontal X-axis scroll on mobile, no sticky overlap */}
-          {categories.length > 1 && (
-            <div className="relative mb-6 sm:mb-10">
-              <div className="w-full overflow-x-auto scroll-smooth pb-2 pt-1 px-0.5 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-                <div className="flex items-center gap-2 sm:gap-3 flex-nowrap md:flex-wrap md:justify-center min-w-max md:min-w-0">
-                  {categories.map((cat) => {
-                    const isActive = selectedCategory === cat;
-                    return (
-                      <button
-                        key={cat}
-                        onClick={() => setSelectedCategory(cat)}
-                        className={`flex-shrink-0 whitespace-nowrap px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${isActive
-                          ? "bg-primary text-white shadow-md shadow-primary/25 scale-[1.02]"
-                          : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 shadow-2xs"
-                          }`}
-                      >
-                        {cat === "All" ? "All Photos" : cat}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Photos Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
+      {/* 2. GALLERY GRID (Images Only) */}
+      <section className="py-8 md:py-16">
+        <div className="container ">
+          {/* Pinterest-style Masonry Grid */}
+          <div className="columns-2 md:columns-4 gap-3">
             {visibleItems.map((item, idx) => (
               <div
                 key={item.id || idx}
                 onClick={() => setActiveImageId(item.id)}
-                className="group relative overflow-hidden rounded-xl  transition-all duration-300  cursor-pointer h-[190px] sm:h-[240px] md:h-[280px] lg:h-[300px] w-full "
+                className="break-inside-avoid mb-3 sm:mb-5 lg:mb-6 group relative overflow-hidden rounded-2xl bg-slate-200/50 shadow-xs hover:shadow-xl transition-all duration-300 cursor-pointer w-full"
                 role="button"
                 tabIndex={0}
-                aria-label={`View ${item.title}`}
+                aria-label="View gallery photo"
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
@@ -242,31 +192,18 @@ export default function GalleryPage() {
               >
                 <Image
                   src={item.src}
-                  alt={item.alt || item.title}
-                  fill
+                  alt={item.alt || item.title || "Sundarban gallery photo"}
+                  width={800}
+                  height={600}
                   sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                   unoptimized={item.src?.startsWith("data:")}
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-108"
+                  className="w-full h-auto block object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
 
-                {/* Top Category Badge */}
-                {item.category && (
-                  <div className="absolute top-2.5 right-2.5 z-10">
-                    <span className="text-[10px] sm:text-[11px] font-bold bg-black/60 text-white/95 px-2.5 py-0.8 rounded-full backdrop-blur-xs shadow-xs border border-white/10">
-                      {item.category}
-                    </span>
-                  </div>
-                )}
-
-                {/* Animated Hover Overlay */}
-                <div className="absolute inset-0 bg-[#052e16]/80 backdrop-blur-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-3 sm:p-5 z-20">
-                  <div className="flex flex-col items-center justify-center text-center text-white scale-75 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-300 ease-out">
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-primary text-white flex items-center justify-center mb-2 shadow-lg border border-[#fbbf24]/40">
-                      <Maximize2 className="w-4 h-4 sm:w-5 sm:h-5" />
-                    </div>
-                    <h4 className="text-xs sm:text-sm md:text-base font-extrabold text-white leading-snug line-clamp-2 max-w-[220px]">
-                      {item.title}
-                    </h4>
+                {/* Subtle Hover Zoom Icon Overlay (No text / No photo name) */}
+                <div className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-20">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-primary text-white flex items-center justify-center shadow-lg border border-[#fbbf24]/40 scale-75 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-300 ease-out">
+                    <Maximize2 className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
                 </div>
               </div>
@@ -274,7 +211,7 @@ export default function GalleryPage() {
           </div>
 
           {/* Empty State */}
-          {filteredItems.length === 0 && (
+          {activeItems.length === 0 && (
             <div className="text-center py-16 bg-white rounded-2xl border border-slate-200">
               <Camera className="w-12 h-12 text-slate-300 mx-auto mb-3" />
               <h3 className="text-lg font-bold text-slate-700">No photos found</h3>
@@ -297,8 +234,7 @@ export default function GalleryPage() {
         </div>
       </section>
 
-
-      {/* 4. FULLSCREEN LIGHTBOX MODAL */}
+      {/* 3. FULLSCREEN LIGHTBOX MODAL */}
       {activeImage && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/92 p-4 md:p-8 backdrop-blur-md transition-opacity duration-300 animate-in fade-in"
@@ -342,15 +278,15 @@ export default function GalleryPage() {
             <ChevronRight className="h-6 w-6 sm:h-7 sm:w-7" />
           </button>
 
-          {/* Modal Content */}
+          {/* Modal Content (Image Only) */}
           <div
-            className="relative max-w-4xl max-h-[85vh] w-full h-[70vh] flex flex-col items-center justify-center"
+            className="relative max-w-4xl max-h-[85vh] w-full h-[75vh] flex flex-col items-center justify-center"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="relative w-full h-full rounded-2xl overflow-hidden shadow-2xl">
               <Image
                 src={activeImage.src}
-                alt={activeImage.alt || activeImage.title}
+                alt={activeImage.alt || activeImage.title || "Sundarban gallery photo"}
                 fill
                 className="object-contain"
                 sizes="(max-width: 1200px) 100vw, 1200px"
@@ -358,14 +294,9 @@ export default function GalleryPage() {
                 unoptimized={activeImage.src?.startsWith("data:")}
               />
             </div>
-            <div className="mt-4 text-center">
-              <h3 className="text-lg md:text-xl font-bold text-white">
-                {activeImage.title}
-              </h3>
-              <p className="text-xs text-zinc-400 mt-1">
-                {activeIndex + 1} of {filteredItems.length}
-              </p>
-            </div>
+            <p className="text-xs text-zinc-400 mt-3 text-center">
+              {activeIndex + 1} / {activeItems.length}
+            </p>
           </div>
         </div>
       )}

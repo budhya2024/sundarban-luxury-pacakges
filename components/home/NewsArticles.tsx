@@ -3,7 +3,7 @@
 import React, { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronLeft, ChevronRight, Clock } from "lucide-react";
+import { ArrowRight, Clock } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import type { Swiper as SwiperClass } from "swiper";
@@ -71,18 +71,19 @@ export function NewsArticles() {
                 spaceBetween: 28,
               },
             }}
-            className="news-articles-swiper !overflow-visible pb-12 [&_.swiper-wrapper]:flex [&_.swiper-wrapper]:items-stretch [&_.swiper-slide]:h-auto [&_.swiper-slide]:flex"
+            className="news-articles-swiper !overflow-visible pb-12"
           >
             {articles.map((article) => (
-              <SwiperSlide key={article.slug} className="h-auto cursor-pointer">
-                <article className="group flex flex-col h-full bg-white rounded-xl overflow-hidden border shadow-sm hover:shadow-lg transition-all duration-300">
+              <SwiperSlide key={article.slug} className="!h-auto flex flex-col w-full cursor-pointer">
+                <article className="group flex flex-col flex-1 w-full bg-white rounded-xl overflow-hidden border shadow-sm hover:shadow-lg transition-all duration-300">
                   {/* Image with Category Badge */}
-                  <div className="relative w-full h-50 sm:h-60 overflow-hidden bg-slate-100">
+                  <div className="relative w-full h-52 sm:h-60 shrink-0 overflow-hidden bg-slate-100">
                     <Image
                       src={article.image}
                       alt={article.title}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      unoptimized={Boolean(article.image?.startsWith("data:"))}
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -104,14 +105,14 @@ export function NewsArticles() {
                     </div>
 
                     {/* Title */}
-                    <h3 className="text-foreground font-bold text-sm sm:text-base leading-snug mb-3 group-hover:text-primary transition-colors duration-300 line-clamp-2">
+                    <h3 className="text-foreground font-bold text-sm sm:text-base leading-snug mb-3 group-hover:text-primary transition-colors duration-300 line-clamp-2 min-h-[2.75rem]">
                       <Link href={`/blog/${article.slug}`} className="hover:underline">
                         {article.title}
                       </Link>
                     </h3>
 
                     {/* Excerpt */}
-                    <p className="text-slate-600 text-xs sm:text-sm leading-relaxed line-clamp-2 mb-6">
+                    <p className="text-slate-600 text-xs sm:text-sm leading-relaxed line-clamp-2 min-h-[2.5rem] mb-6">
                       {article.excerpt}
                     </p>
 
@@ -133,8 +134,16 @@ export function NewsArticles() {
         </div>
       </div>
 
-      {/* Global CSS for Swiper pagination bullets */}
+      {/* Global CSS for Swiper equal height slides & pagination bullets */}
       <style jsx global>{`
+        .news-articles-swiper .swiper-wrapper {
+          display: flex !important;
+          align-items: stretch !important;
+        }
+        .news-articles-swiper .swiper-slide {
+          height: auto !important;
+          display: flex !important;
+        }
         .news-articles-swiper .swiper-pagination {
           position: relative !important;
           margin-top: 1.5rem !important;

@@ -136,6 +136,18 @@ export function HotelBokingForm() {
   // Fetch dynamic packages and pricing settings from backend API on mount
   useEffect(() => {
     let isMounted = true;
+    const urlParams = new URLSearchParams(window.location.search);
+    const requestedPkgId = urlParams.get("package");
+    const requestedView = urlParams.get("view");
+
+    if (requestedPkgId || requestedView === "details") {
+      queueMicrotask(() => {
+        if (!isMounted) return;
+        if (requestedPkgId) setSelectedPackageId(requestedPkgId);
+        if (requestedView === "details") setShowOnPageDetails(true);
+      });
+    }
+
     const fetchDynamicPackages = async () => {
       setIsLoadingPackages(true);
       try {
@@ -144,8 +156,10 @@ export function HotelBokingForm() {
           const data = await res.json();
           if (data?.success && Array.isArray(data.packages) && data.packages.length > 0 && isMounted) {
             setPackages(data.packages);
-            // If currently selected ID is not in new list, pick the first
-            if (!data.packages.some((p: TourPackageOption) => p.id === selectedPackageId)) {
+            const targetId = requestedPkgId || selectedPackageId;
+            if (requestedPkgId && data.packages.some((p: TourPackageOption) => p.id === requestedPkgId)) {
+              setSelectedPackageId(requestedPkgId);
+            } else if (!data.packages.some((p: TourPackageOption) => p.id === targetId)) {
               setSelectedPackageId(data.packages[0].id);
             }
           }
@@ -875,6 +889,18 @@ export function HotelBokingForm() {
                   {(onPageTab === "all" || onPageTab === "guidelines") && (
                     <ImportantGuidelinesCard />
                   )}
+
+                  {/* Bottom Close Button */}
+                  <div className="pt-4 border-t border-slate-200 flex items-center justify-end">
+                    <button
+                      type="button"
+                      onClick={() => setShowOnPageDetails(false)}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-bold text-slate-700 bg-white hover:bg-slate-100 hover:text-rose-600 border border-slate-300 rounded-md shadow-2xs transition-colors cursor-pointer"
+                    >
+                      <X className="w-4 h-4" />
+                      <span>Close</span>
+                    </button>
+                  </div>
                 </div>
               )}
             </div>

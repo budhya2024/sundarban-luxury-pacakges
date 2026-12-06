@@ -346,7 +346,7 @@ export function SundarbanEnvironmentSection() {
                 key={idx}
                 className="bg-white p-4 sm:p-5 rounded-lg border border-border hover:border-primary/40 transition-colors"
               >
-                <div className="h-8 w-8 md:w-10 md:h-10 rounded-md bg-brand-green-soft text-primary flex items-center justify-center mb-3">
+                <div className="h-8 w-8 md:w-10 md:h-10 rounded-full bg-brand-green-soft text-primary flex items-center justify-center mb-3">
                   <Icon className="w-4 h-4 md:h-6 md:w-6" />
                 </div>
                 <h4 className="text-sm  md:text-base font-bold text-foreground mb-1">

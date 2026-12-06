@@ -83,20 +83,7 @@ export function FloatingActions() {
         </div>
       </div>
 
-      {/* 2. Scroll to Top Button (Bottom Right) */}
-      <div className="fixed bottom-5 right-3 sm:right-5 z-20 select-none">
-        <button
-          type="button"
-          onClick={scrollToTop}
-          aria-label="Scroll to top of page"
-          className={`flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-slate-900/90 hover:bg-slate-900 text-white shadow-lg border border-white/20 backdrop-blur-xs transition-all duration-300 cursor-pointer ${showScrollTop
-            ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
-            : "opacity-0 translate-y-4 scale-75 pointer-events-none"
-            }`}
-        >
-          <ChevronUp className="h-5 w-5 stroke-[2.5]" />
-        </button>
-      </div>
+
     </>
   );
 }

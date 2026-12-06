@@ -8,9 +8,7 @@ import {
   Phone,
   Mail,
   MapPin,
-  Send,
-  Clock,
-  Star,
+
 } from "lucide-react";
 import {
   FaFacebookF,
@@ -186,6 +184,7 @@ export function Footer() {
                   { label: "Sundarban 2N 3D Tour", href: "/packages" },
                   { label: "Sundarban 3N 4D Tour", href: "/packages" },
                   { label: "Luxury Cruise Package", href: "/packages" },
+
                 ].map((item) => (
                   <li key={item.label}>
                     <Link
