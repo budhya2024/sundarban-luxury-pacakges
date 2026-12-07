@@ -63,7 +63,9 @@ export async function GET(req: NextRequest) {
         if (res.ok) {
           const data = await res.json();
           if (data.success && data.widget) {
-            const rawReviews = data.widget.reviews || [];
+            const rawReviews = Array.isArray(data.widget.reviews)
+              ? data.widget.reviews.slice(0, 5)
+              : [];
             const summary = data.widget.gbpLocationSummary || {};
 
             const formattedReviews = rawReviews.map((r: any) => ({
@@ -109,24 +111,26 @@ export async function GET(req: NextRequest) {
         if (gRes.ok) {
           const gData = await gRes.json();
           if (gData.status === "OK") {
-            const formattedReviews = (gData.result?.reviews || []).map((r: any) => ({
-              reviewId: r.author_name + "_" + (r.time || Date.now()),
-              reviewer: {
-                displayName: r.author_name || "Google Traveler",
-                profilePhotoUrl: r.profile_photo_url || "",
-                isAnonymous: !r.author_name,
-              },
-              starRating: r.rating || 5,
-              comment: r.text || "",
-              createTime: r.time ? new Date(r.time * 1000).toISOString() : null,
-              relativeTime: r.relative_time_description || "",
+            const formattedReviews = (gData.result?.reviews || [])
+              .slice(0, 5)
+              .map((r: any, idx: number) => ({
+              id: `${r.author_name || "google"}_${r.time || idx}`,
+              name: r.author_name || "Google Traveler",
+              role: "Verified Google Reviewer",
+              avatar: r.profile_photo_url || "",
+              rating: r.rating || 5,
+              date: r.time ? new Date(r.time * 1000).toISOString().slice(0, 10) : "",
+              relativeTime: r.relative_time_description || "Recently",
+              text: r.text || "",
+              isLocalGuide: false,
+              url: r.author_url || verifiedGoogleMapsUrl,
             }));
 
             return NextResponse.json({
               success: true,
               source: "google-places-api",
-              rating: gData.result?.rating,
-              totalReviews: gData.result?.user_ratings_total,
+              rating: gData.result?.rating || settings?.googleRating || 4.9,
+              reviewsCount: gData.result?.user_ratings_total || settings?.googleReviewsCount || formattedReviews.length,
               reviews: formattedReviews,
               writeAReviewUri: verifiedGoogleMapsUrl,
               placeUrl: verifiedGoogleMapsUrl,

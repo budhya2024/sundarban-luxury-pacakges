@@ -14,7 +14,6 @@ import {
     ArrowRight,
     Menu,
     X,
-    Globe,
     Search,
 } from "lucide-react";
 import { useAdmin } from "@/context/AdminContext";
@@ -30,16 +29,16 @@ interface NavItem {
 const DEFAULT_TRIP_DROPDOWN = [
     { label: "1 Night 2 Days Luxury Cruise Package", href: "/tour/1-night-2-days-luxury-cruise" },
     { label: "2 Nights 3 Days Complete Tiger Trail Expedition", href: "/tour/2-nights-3-days-tiger-trail" },
-    { label: "Hotel Sonar Bangla 5-Star Resort Stay & Cruise", href: "/tour/hotel-sonar-bangla-resort-package" },
-    { label: "1 Day Sundarban Day Safari", href: "/tour/1-day-sundarban-day-safari" },
-    { label: "Private Luxury Houseboat Royal Charter", href: "/tour/private-luxury-houseboat-charter" },
+    { label: "1 Day Sundarban Day Safari", href: "/tour/1-day-sundarban-safari" },
+    { label: "Sundarban 1 Night / 2 Days Tour Package with Sonar Bangla Hotel", href: "/tour/sundarban-1-night-2-days-sonar-bangla-hotel" },
+    { label: "Sundarban 2 Night / 3 Days Tour Package with Sonar Bangla Hotel", href: "/tour/sundarban-2-night-3-days-sonar-bangla-hotel" },
 ];
 
 function SundarbanLogo() {
     return (
         <Link href="/" className="inline-flex items-center">
             <Image
-                src="/assets/images/brand-logo.png"
+                src="/assets/images/brand-logo.webp"
                 alt="Sundarban Luxury Package"
                 width={180}
                 height={50}
@@ -136,10 +135,10 @@ export function Header() {
                 hasDropdown: true,
                 dropdownItems: tripDropdownItems,
             },
-            {
+            /* {
                 label: "Hotel",
                 href: "/hotel-sonar-bangla",
-            },
+            }, */
             {
                 label: "Gallery",
                 href: "/gallery",

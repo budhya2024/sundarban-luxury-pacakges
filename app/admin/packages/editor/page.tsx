@@ -52,6 +52,7 @@ function PackageEditorForm() {
   const [slug, setSlug] = useState("");
   const [subtitle, setSubtitle] = useState("");
   const [duration, setDuration] = useState("2 Days / 1 Night");
+  const [category, setCategory] = useState<NonNullable<AdminTourPackage["category"]>>("Luxury Cruise");
   const [price, setPrice] = useState(2999);
   const [originalPrice, setOriginalPrice] = useState(3999);
   const [rating, setRating] = useState(4.9);
@@ -88,6 +89,7 @@ function PackageEditorForm() {
       setSlug(existingPackage.slug || "");
       setSubtitle(existingPackage.subtitle || "");
       setDuration(existingPackage.duration || "2 Days / 1 Night");
+      setCategory(existingPackage.category === "Resort Stay" ? "Resort Stay" : "Luxury Cruise");
       setPrice(existingPackage.price || 2999);
       setOriginalPrice(existingPackage.originalPrice || 3999);
       setRating(existingPackage.rating || 4.9);
@@ -115,6 +117,7 @@ function PackageEditorForm() {
       setSlug("");
       setSubtitle("Experience prime mangrove wilderness, watchtowers & authentic Bengali hospitality.");
       setDuration("2 Days / 1 Night");
+      setCategory("Luxury Cruise");
       setPrice(2999);
       setOriginalPrice(3999);
       setRating(4.9);
@@ -373,6 +376,7 @@ function PackageEditorForm() {
       slug: finalSlug,
       subtitle,
       duration,
+      category,
       price: Number(price),
       originalPrice: Number(originalPrice),
       rating: Number(rating),
@@ -507,7 +511,7 @@ function PackageEditorForm() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
                     <label className="block font-bold text-slate-900 mb-1">
                       Duration Text
@@ -519,6 +523,20 @@ function PackageEditorForm() {
                       placeholder="e.g. 2 Days / 1 Night"
                       className="w-full h-10 px-3 rounded border border-slate-300 bg-white text-slate-900 font-semibold focus:outline-none focus:border-blue-600 text-xs"
                     />
+                  </div>
+
+                  <div>
+                    <label className="block font-bold text-slate-900 mb-1">
+                      Package Category
+                    </label>
+                    <select
+                      value={category}
+                      onChange={(e) => setCategory(e.target.value as NonNullable<AdminTourPackage["category"]>)}
+                      className="w-full h-10 px-3 rounded border border-slate-300 bg-white text-slate-900 font-semibold focus:outline-none focus:border-blue-600 text-xs"
+                    >
+                      <option value="Luxury Cruise">Normal Package</option>
+                      <option value="Resort Stay">Sonar Bangla Package</option>
+                    </select>
                   </div>
 
                   <div>

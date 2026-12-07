@@ -65,7 +65,7 @@ export default function PackagesPage() {
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{
-            backgroundImage: `url('/assets/images/deer.jpg')`,
+            backgroundImage: `url('/assets/images/deer.webp')`,
           }}
         />
         <div className="absolute inset-0 bg-black/70" />
@@ -137,7 +137,7 @@ export default function PackagesPage() {
                 className="group bg-white rounded-xl border border-slate-200/90 shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.08)] transition-all duration-300 overflow-hidden flex flex-col lg:flex-row"
               >
                 {/* Left Column: Big Package Image Slider */}
-                <div className="relative w-full lg:w-[380px] xl:w-[420px] h-[220px] sm:h-[250px] lg:h-auto min-h-[220px] shrink-0 overflow-hidden bg-slate-900">
+                <div className="relative w-full lg:w-[380px] xl:w-[420px] h-[220px] sm:h-[250px] lg:h-auto lg:self-stretch min-h-[220px] lg:min-h-[270px] shrink-0 overflow-hidden bg-slate-900">
                   <PackageCardImageSlider
                     images={
                       pkg.gallery && pkg.gallery.length > 0
@@ -171,7 +171,7 @@ export default function PackagesPage() {
                 </div>
 
                 {/* Middle Column: Detailed Information */}
-                <div className="p-4 sm:p-5 lg:p-7 flex-1 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-100">
+                <div className="p-4 sm:p-5 lg:p-7 flex-1 min-w-0 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-100">
                   <div>
                     {/* Duration Badge & Departure */}
                     <div className="flex flex-wrap items-center gap-2 mb-2.5">
@@ -181,14 +181,14 @@ export default function PackagesPage() {
                       </span>
                       {pkg.departure && (
                         <span className="text-xs text-slate-500 flex items-center gap-1">
-                          <MapPin className="w-3.5 h-3.5 text-primary" />
+                          <MapPin className="w-3.5 h-3.5 text-primary shrink-0" />
                           <span>Departure: {pkg.departure}</span>
                         </span>
                       )}
                     </div>
 
                     {/* Title */}
-                    <h3 className="text-base sm:text-lg lg:text-2xl font-extrabold text-foreground group-hover:text-primary transition-colors mb-1.5 truncate">
+                    <h3 className="text-base sm:text-lg lg:text-2xl font-extrabold text-foreground group-hover:text-primary transition-colors mb-1.5 leading-snug line-clamp-2 break-words">
                       <Link href={detailHref}>{pkg.name}</Link>
                     </h3>
 

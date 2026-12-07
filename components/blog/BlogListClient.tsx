@@ -63,7 +63,7 @@ export function BlogListClient({ initialPosts }: BlogListClientProps) {
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{
-            backgroundImage: `url('/assets/images/sundarbantourphoto.jpeg')`,
+            backgroundImage: `url('/assets/images/sundarbantourphoto.webp')`,
           }}
         />
 

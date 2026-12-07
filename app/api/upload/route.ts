@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import sharp from "sharp";
 import { uploadToStorage, deleteFromStorage } from "@/lib/s3";
 
 const MAX_FILE_SIZE_BYTES = 30 * 1024 * 1024; // 30 MB max upload limit (with automatic client-side compression)
@@ -44,12 +45,25 @@ export async function POST(req: NextRequest) {
     }
 
     const arrayBuffer = await file.arrayBuffer();
-    const buffer = Buffer.from(arrayBuffer);
+    let buffer: Buffer = Buffer.from(arrayBuffer);
+    let uploadFileName = file.name;
+    let uploadContentType = file.type || "image/jpeg";
+
+    // Automatically convert uploaded raster images (JPEG/PNG/AVIF) to WebP
+    if (["image/jpeg", "image/jpg", "image/png", "image/avif"].includes(mimeType)) {
+      buffer = await sharp(buffer)
+        .rotate()
+        .webp({ quality: 82, effort: 5 })
+        .toBuffer();
+      const baseName = file.name.replace(/\.[^.]+$/, "");
+      uploadFileName = `${baseName || "image"}.webp`;
+      uploadContentType = "image/webp";
+    }
 
     const { url, key } = await uploadToStorage(
       buffer,
-      file.name,
-      file.type || "image/jpeg",
+      uploadFileName,
+      uploadContentType,
       folder
     );
 

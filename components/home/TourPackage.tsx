@@ -24,8 +24,16 @@ export function PopularDestinations() {
   const [selectedPrice, setSelectedPrice] = useState(4999);
   const { packages } = useAdmin();
 
-  // Filter active packages or fallback
-  const displayPackages = packages.filter((p) => p.status !== "Draft");
+  // Filter active normal tour packages (Sonar Bangla / Resort Stay packages appear in their dedicated section)
+  const displayPackages = packages.filter((p) => {
+    if (p.status === "Draft" || p.status === "Archived") return false;
+    if (p.category === "Resort Stay") return false;
+    if (p.category) return true;
+    return (
+      !p.slug?.toLowerCase().includes("sonar-bangla") &&
+      !p.name?.toLowerCase().includes("sonar bangla")
+    );
+  });
 
   const handleOpenBooking = (tourName: string, price?: number) => {
     setSelectedTour(tourName);
@@ -81,7 +89,7 @@ export function PopularDestinations() {
               bulletClass: "custom-bullet",
               bulletActiveClass: "custom-bullet-active",
             }}
-            className="popular-destinations-swiper pb-12 [&_.swiper-wrapper]:flex [&_.swiper-wrapper]:items-stretch [&_.swiper-slide]:h-auto [&_.swiper-slide]:flex"
+            className="popular-destinations-swiper pb-2 [&_.swiper-wrapper]:flex [&_.swiper-wrapper]:items-stretch [&_.swiper-slide]:h-auto [&_.swiper-slide]:flex"
           >
             {displayPackages.map((item, index) => {
               const itineraryDays = item.itinerary?.length || 0;
@@ -218,6 +226,11 @@ export function PopularDestinations() {
           align-items: center;
           justify-content: center;
           gap: 0.5rem;
+        }
+        .popular-destinations-swiper .swiper-pagination.swiper-pagination-lock,
+        .popular-destinations-swiper .swiper-pagination:empty,
+        .popular-destinations-swiper .swiper-pagination:has(> :only-child) {
+          display: none !important;
         }
         .popular-destinations-swiper .custom-bullet {
           width: 0.55rem;

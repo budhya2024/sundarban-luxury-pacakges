@@ -12,8 +12,8 @@ export function HeroSlider() {
 
   const homePage = pageContents.find((p) => p.pageKey === "home");
   // const heroBg =
-  //   homePage?.heroBackgroundImage || "/assets/images/tiger-photo.jpg";
-  const heroBg = "/assets/images/tiger-photo.jpg";
+  //   homePage?.heroBackgroundImage || "/assets/images/tiger-photo.webp";
+  const heroBg = "/assets/images/tiger-photo.webp";
 
 
   useEffect(() => {
@@ -89,7 +89,7 @@ export function HeroSlider() {
             loop
             muted
             playsInline
-            poster="/assets/images/tiger-photo.jpg"
+            poster="/assets/images/tiger-photo.webp"
             className="w-full h-full object-cover object-center"
           >
             <source src="/assets/video/sonar-bangla-hotel.mp4" type="video/mp4" />

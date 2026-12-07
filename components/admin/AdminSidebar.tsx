@@ -175,8 +175,8 @@ export function AdminSidebar({
             <span>Tour Packages</span>
           </Link>
 
-          {/* Manage Hotel */}
-          <Link
+          {/* Manage Hotel (Commented Out) */}
+          {/* <Link
             href="/admin/hotel"
             onClick={onCloseMobile}
             className={`flex items-center gap-3 px-3.5 py-2.5 rounded-sm text-xs font-bold transition-all duration-200 ${isLinkActive("/admin/hotel")
@@ -186,7 +186,7 @@ export function AdminSidebar({
           >
             <Building2 className="w-4 h-4 text-blue-400" />
             <span>Manage Hotel</span>
-          </Link>
+          </Link> */}
 
           {/* Blog Manager */}
           <Link

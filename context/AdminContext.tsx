@@ -1,6 +1,7 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect, useRef } from "react";
+import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from "react";
+import { usePathname } from "next/navigation";
 import { CheckCircle2, Trash2, Sparkles, X } from "lucide-react";
 import {
   AdminTourPackage,
@@ -18,10 +19,7 @@ import {
   AdminTestimonialSettings,
   AdminGalleryItem,
   initialAdminPackages,
-  initialAdminBookings,
-  initialAdminRooms,
   initialAdminMenuItems,
-  initialAdminInquiries,
   initialAdminContactCards,
   initialAdminContactGeneralInfo,
   initialAdminPages,
@@ -29,10 +27,9 @@ import {
   initialAdminFaqs,
   initialAdminTestimonials,
   initialAdminTestimonialSettings,
-  initialAdminGallery,
   AdminHotelPhoto,
 } from "@/lib/admin-data";
-import { BlogPost, blogPosts as defaultBlogPosts } from "@/lib/blog-data";
+import { BlogPost } from "@/lib/blog-data";
 
 interface AdminContextType {
   packages: AdminTourPackage[];
@@ -61,6 +58,8 @@ interface AdminContextType {
   updateBookingStatus: (id: string, status: AdminBooking["bookingStatus"], paymentStatus?: AdminBooking["paymentStatus"], paidAmount?: number) => Promise<void> | void;
   deleteBooking: (id: string) => Promise<void> | void;
   refreshBookings: () => Promise<void>;
+  refreshDashboard: () => Promise<void>;
+  isAdminLoading: boolean;
 
   // Hotel Room Actions
   updateRoom: (id: string, room: Partial<AdminHotelRoom>) => Promise<void> | void;
@@ -126,6 +125,14 @@ interface AdminContextType {
 const AdminContext = createContext<AdminContextType | undefined>(undefined);
 
 export function AdminProvider({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const isAuthenticatedAdminRoute = Boolean(
+    pathname?.startsWith("/admin") &&
+      pathname !== "/admin/login" &&
+      pathname !== "/admin/reset-password" &&
+      pathname !== "/admin/magic-login"
+  );
+
   const [packages, setPackages] = useState<AdminTourPackage[]>(() => {
     if (typeof window !== "undefined") {
       try {
@@ -138,21 +145,12 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
     }
     return initialAdminPackages;
   });
-  const [bookings, setBookings] = useState<AdminBooking[]>(() => {
-    if (typeof window !== "undefined") {
-      try {
-        const cached = localStorage.getItem("sb_admin_bookings");
-        if (cached) {
-          const parsed = JSON.parse(cached);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-        }
-      } catch {}
-    }
-    return initialAdminBookings;
-  });
-  const [rooms, setRooms] = useState<AdminHotelRoom[]>(initialAdminRooms);
+  // Strictly start empty for bookings, rooms, and inquiries so mock data never appears on the admin dashboard
+  const [bookings, setBookings] = useState<AdminBooking[]>([]);
+  const [rooms, setRooms] = useState<AdminHotelRoom[]>([]);
   const [menuItems, setMenuItems] = useState<AdminMenuItem[]>(initialAdminMenuItems);
-  const [inquiries, setInquiries] = useState<AdminInquiry[]>(initialAdminInquiries);
+  const [inquiries, setInquiries] = useState<AdminInquiry[]>([]);
+  const [isAdminLoading, setIsAdminLoading] = useState<boolean>(() => isAuthenticatedAdminRoute);
   const [contactCards, setContactCards] = useState<AdminContactCard[]>(initialAdminContactCards);
   const [contactGeneralInfo, setContactGeneralInfo] = useState<AdminContactGeneralInfo>(initialAdminContactGeneralInfo);
   const [blogPostsList, setBlogPostsList] = useState<BlogPost[]>([]);
@@ -201,79 +199,114 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
     }, 4000);
   };
 
-  // Synchronize live data from Neon database backend APIs
-  useEffect(() => {
-    // 1. Live Blog Posts
-    fetch("/api/admin/blog")
-      .then((res) => (res.ok ? res.json() : fetch("/api/blog").then((r) => (r.ok ? r.json() : null))))
-      .then((data) => {
+  // Synchronize live admin-only data whenever entering or refreshing inside authenticated admin routes
+  const syncAdminRecords = useCallback(async () => {
+    if (!isAuthenticatedAdminRoute) {
+      setIsAdminLoading(false);
+      return;
+    }
+
+    try {
+      const [bookingsRes, inquiriesRes, roomsRes, packagesRes, blogRes, settingsRes] =
+        await Promise.all([
+          fetch("/api/admin/bookings").catch(() => null),
+          fetch("/api/admin/inquiries").catch(() => null),
+          fetch("/api/admin/hotel/rooms").catch(() => null),
+          fetch("/api/admin/packages").catch(() => null),
+          fetch("/api/admin/blog").catch(() => null),
+          fetch("/api/admin/testimonials/settings").catch(() => null),
+        ]);
+
+      if (bookingsRes?.ok) {
+        const data = await bookingsRes.json().catch(() => null);
+        if (data?.success && Array.isArray(data.bookings)) {
+          setBookings(data.bookings);
+        }
+      }
+
+      if (inquiriesRes?.ok) {
+        const data = await inquiriesRes.json().catch(() => null);
+        if (data?.success && Array.isArray(data.inquiries)) {
+          setInquiries(data.inquiries);
+        }
+      }
+
+      if (roomsRes?.ok) {
+        const data = await roomsRes.json().catch(() => null);
+        if (data?.success && Array.isArray(data.rooms)) {
+          setRooms(data.rooms);
+        }
+      }
+
+      if (packagesRes?.ok) {
+        const data = await packagesRes.json().catch(() => null);
+        if (data?.success && Array.isArray(data.packages)) {
+          setPackages(data.packages);
+        }
+      }
+
+      if (blogRes?.ok) {
+        const data = await blogRes.json().catch(() => null);
         if (data?.success && Array.isArray(data.posts)) {
           setBlogPostsList(data.posts);
         }
-      })
-      .catch(() => {
-        fetch("/api/blog")
-          .then((res) => (res.ok ? res.json() : null))
-          .then((data) => {
-            if (data?.success && Array.isArray(data.posts)) {
-              setBlogPostsList(data.posts);
-            }
-          })
-          .catch(() => {});
-      });
+      }
 
-    // 2. Live Inquiries & Bookings Notification polling
-    const fetchInquiries = () => {
-      fetch("/api/admin/inquiries")
-        .then((res) => (res.ok ? res.json() : null))
-        .then((data) => {
-          if (data?.success && Array.isArray(data.inquiries)) {
-            setInquiries(data.inquiries);
-          }
-        })
-        .catch(() => {});
-    };
+      if (settingsRes?.ok) {
+        const data = await settingsRes.json().catch(() => null);
+        if (data?.success && data.settings) {
+          setTestimonialSettings(data.settings);
+        }
+      }
+    } finally {
+      setIsAdminLoading(false);
+    }
+  }, [isAuthenticatedAdminRoute]);
 
-    const fetchBookings = () => {
-      fetch("/api/admin/bookings")
-        .then((res) => (res.ok ? res.json() : null))
-        .then((data) => {
-          if (data?.success && Array.isArray(data.bookings)) {
-            setBookings(data.bookings);
-            if (typeof window !== "undefined") {
-              localStorage.setItem("sb_admin_bookings", JSON.stringify(data.bookings));
-            }
-          }
-        })
-        .catch(() => {});
-    };
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      // Clear any previously cached mock admin records from localStorage
+      localStorage.removeItem("sb_admin_bookings");
+      localStorage.removeItem("sb_admin_inquiries");
+      localStorage.removeItem("sb_admin_rooms");
+    }
+  }, []);
 
-    const fetchRooms = () => {
-      fetch("/api/admin/hotel/rooms")
-        .then((res) => (res.ok ? res.json() : fetch("/api/hotel/rooms").then((r) => (r.ok ? r.json() : null))))
-        .then((data) => {
-          if (data?.success && Array.isArray(data.rooms)) {
-            setRooms(data.rooms);
-          }
-        })
-        .catch(() => {});
-    };
+  useEffect(() => {
+    if (!isAuthenticatedAdminRoute) {
+      return;
+    }
 
-    fetchInquiries();
-    fetchBookings();
-    fetchRooms();
-    // Poll every 30 seconds for live new inquiries, bookings, and rooms updates
+    const initialSyncTimer = setTimeout(() => {
+      void syncAdminRecords();
+    }, 0);
+
     const pollInterval = setInterval(() => {
-      fetchInquiries();
-      fetchBookings();
-      fetchRooms();
+      void syncAdminRecords();
     }, 30000);
     const handleFocus = () => {
-      fetchInquiries();
-      fetchBookings();
-      fetchRooms();
+      void syncAdminRecords();
     };
     window.addEventListener("focus", handleFocus);
+
+    return () => {
+      clearTimeout(initialSyncTimer);
+      clearInterval(pollInterval);
+      window.removeEventListener("focus", handleFocus);
+    };
+  }, [isAuthenticatedAdminRoute, syncAdminRecords]);
+
+  // Synchronize live public/shared data from Neon database backend APIs
+  useEffect(() => {
+    // 1. Live Blog Posts (public fallback on public routes only)
+    fetch("/api/blog")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.success && Array.isArray(data.posts)) {
+          setBlogPostsList((prev) => (prev.length > 0 ? prev : data.posts));
+        }
+      })
+      .catch(() => {});
 
     // 3. Live Contact Information & Branch Cards
     fetch("/api/admin/contact")
@@ -405,14 +438,11 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
     };
     fetchHotelPhotosData();
 
-    return () => {
-      clearInterval(pollInterval);
-      window.removeEventListener("focus", handleFocus);
-    };
+    return () => {};
   }, []);
 
 
-  // Sync to local storage
+  // Sync shared public cache to local storage
   useEffect(() => {
     if (typeof window !== "undefined") {
       localStorage.setItem("sb_admin_packages", JSON.stringify(packages));
@@ -421,27 +451,9 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      localStorage.setItem("sb_admin_bookings", JSON.stringify(bookings));
-    }
-  }, [bookings]);
-
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      localStorage.setItem("sb_admin_rooms", JSON.stringify(rooms));
-    }
-  }, [rooms]);
-
-  useEffect(() => {
-    if (typeof window !== "undefined") {
       localStorage.setItem("sb_admin_menu", JSON.stringify(menuItems));
     }
   }, [menuItems]);
-
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      localStorage.setItem("sb_admin_inquiries", JSON.stringify(inquiries));
-    }
-  }, [inquiries]);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -626,14 +638,15 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
         const data = await res.json();
         if (data?.success && Array.isArray(data.bookings)) {
           setBookings(data.bookings);
-          if (typeof window !== "undefined") {
-            localStorage.setItem("sb_admin_bookings", JSON.stringify(data.bookings));
-          }
         }
       }
     } catch (e) {
       console.error("Failed to refresh bookings:", e);
     }
+  };
+
+  const refreshDashboard = async () => {
+    await syncAdminRecords();
   };
 
   const updateBookingStatus = async (
@@ -1479,6 +1492,8 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
         updateBookingStatus,
         deleteBooking,
         refreshBookings,
+        refreshDashboard,
+        isAdminLoading,
         updateRoom,
         addRoom,
         deleteRoom,

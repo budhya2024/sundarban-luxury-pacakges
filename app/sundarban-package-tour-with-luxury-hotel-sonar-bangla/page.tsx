@@ -139,7 +139,7 @@ export default function LuxurySonarBanglaTourPage() {
             className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-all duration-700"
             style={{
               backgroundImage:
-                "url('/assets/images/sonar-bangla-hotel.jpg')",
+                "url('/assets/images/sonar-bangla-hotel.webp')",
             }}
           />
 

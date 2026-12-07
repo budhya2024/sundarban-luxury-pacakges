@@ -21,7 +21,7 @@ export default function PrivacyPolicyPage() {
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{
-            backgroundImage: `url('/assets/images/sonarbanglahotel.jpg')`,
+            backgroundImage: `url('/assets/images/sonarbanglahotel.webp')`,
           }}
         />
 

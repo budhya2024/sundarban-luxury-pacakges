@@ -141,7 +141,7 @@ export default function WeekendTourPackagePage() {
           <div
             className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-all duration-700"
             style={{
-              backgroundImage: "url('/assets/images/sonar-bangla-hotel.jpg')",
+              backgroundImage: "url('/assets/images/sonar-bangla-hotel.webp')",
             }}
           />
 
@@ -210,7 +210,7 @@ export default function WeekendTourPackagePage() {
               <div className="lg:col-span-5 relative">
                 <div className="relative h-72 sm:h-80 w-full rounded-xl overflow-hidden shadow-xl border border-slate-200 group">
                   <Image
-                    src="/assets/images/hotel (2).jpeg"
+                    src="/assets/images/hotel (2).webp"
                     alt="Hotel Sonar Bangla Sundarban weekend tour package from Kolkata"
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-500"

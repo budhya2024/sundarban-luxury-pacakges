@@ -199,6 +199,29 @@ export function validateGuests(
   return null;
 }
 
+/** Strips non-digits and leading zeros so "0" cannot be entered as guest count. */
+export function sanitizeGuestCountInput(value: string): string {
+  return value.replace(/\D/g, "").replace(/^0+/, "");
+}
+
+/** Blocks non-numeric keys and a leading "0" when typing guest count. */
+export function handleGuestCountKeyDown(e: {
+  key: string;
+  currentTarget: { value: string; selectionStart: number | null };
+  preventDefault: () => void;
+}): void {
+  if (["-", "+", "e", "E", "."].includes(e.key)) {
+    e.preventDefault();
+    return;
+  }
+  if (
+    e.key === "0" &&
+    (e.currentTarget.value === "" || e.currentTarget.selectionStart === 0)
+  ) {
+    e.preventDefault();
+  }
+}
+
 export interface TourBookingValidationErrors {
   fullName?: string;
   email?: string;

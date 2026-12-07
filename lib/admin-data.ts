@@ -824,6 +824,420 @@ export const initialAdminPackages: AdminTourPackage[] = [
     ],
     "helplinePhone": "+91 70014 03498",
     "featured": false
+  },
+  {
+    "id": "pkg-sonar-1n2d",
+    "name": "Sundarban 1 Night / 2 Days Tour Package with Sonar Bangla Hotel",
+    "slug": "sundarban-1-night-2-days-sonar-bangla-hotel",
+    "subtitle": "1 Night Resort Stay • 2 Forest Safaris • Baul Night & All Meals",
+    "duration": "1 Night / 2 Days",
+    "price": 10500,
+    "originalPrice": 13500,
+    "category": "Resort Stay",
+    "rating": 4.9,
+    "reviewsCount": 94,
+    "image": "/assets/images/sonarbanglahotel.webp",
+    "bannerImage": "/assets/images/sonar-bangla-hotel-cottage.webp",
+    "gallery": [
+      "/assets/images/sonarbanglahotel.webp",
+      "/assets/images/sonar-bangla-hotel-cottage.webp",
+      "/assets/images/sonar-bangla-hotel-ambience.webp",
+      "/assets/images/sonar-bangla-hotel-deluxe.webp"
+    ],
+    "status": "Active",
+    "maxGuests": 40,
+    "departure": "Godkhali Ferry Ghat (11:30 AM)",
+    "pickupDrop": "Kolkata (Science City / Airport / Station) & Canning",
+    "mealsSummary": "All Gourmet Buffet Meals Included (Resort & Cruiser)",
+    "minGroupSize": "Min 2 People",
+    "overview": "Experience 5-star riverfront luxury at Hotel Sonar Bangla Sundarban combined with guided boat safaris through Sajnekhali, Sudhanyakhali, and Dobanki Canopy Walk.",
+    "highlightQuote": "“1 Night Resort Stay • 2 Forest Safaris • Baul Night & All Meals at Hotel Sonar Bangla Sundarban.”",
+    "inclusions": [
+      "1 Night AC Accommodation at Hotel Sonar Bangla",
+      "All Gourmet Buffet Meals Included (Welcome Drink to Farewell Lunch)",
+      "AC Forest Cruiser Safari with Govt Naturalist Guide",
+      "Sajnekhali, Sudhanyakhali & Dobanki Watchtower Entry Fees & Permits",
+      "Traditional Baul Song & Folk Dance Performance",
+      "Resort Infinity Pool, Lawn & Garden Access"
+    ],
+    "exclusions": [
+      "Personal expenses (telephone calls, laundry, room service charges)",
+      "Any alcoholic or packaged beverages not included in the meal plan",
+      "Camera & Video Camera entry permits (paid directly to Forest Dept)",
+      "Tips and gratuities for safari boat crew, drivers & tour guides",
+      "Optional private vehicle transfers (group ₹500 / private ₹5,000)",
+      "Medical insurance or personal emergency evacuation charges"
+    ],
+    "thingsToCarry": [
+      "Original Photo ID Proof (Aadhaar / Voter ID / Passport)",
+      "Comfortable Cotton Clothes & Walking Shoes",
+      "Sunscreen Lotion, Sunglasses & Sun Hat",
+      "Personal Medicines & Basic First Aid Kit",
+      "Camera with Extra Memory Card & Power Bank",
+      "Insect Repellent Cream"
+    ],
+    "childPolicy": [],
+    "importantNotes": [],
+    "itinerary": [
+      {
+        "dayNumber": 1,
+        "dayTitle": "Kolkata to Godkhali & Sonar Bangla Resort Check-in",
+        "activities": [
+          {
+            "time": "08:30 AM",
+            "title": "Departure from Kolkata",
+            "desc": "Board air-conditioned vehicle from Kolkata (Science City / Airport / Station) towards Godkhali Ferry Ghat."
+          },
+          {
+            "time": "11:30 AM",
+            "title": "Arrival at Godkhali & Cruise Boarding",
+            "desc": "Board exclusive luxury cruiser boat, sip fresh green coconut water, and cruise through Gomor and Bidya rivers."
+          },
+          {
+            "time": "01:30 PM",
+            "title": "Check-in at Hotel Sonar Bangla",
+            "desc": "Traditional welcome, check-in to 5-star AC Deluxe/Premium suites, followed by lavish Bengali buffet lunch."
+          },
+          {
+            "time": "03:30 PM",
+            "title": "Afternoon Watchtower Safari",
+            "desc": "Board safari boat to Sajnekhali Watchtower, Mangrove Interpretation Center & Crocodile Pond."
+          },
+          {
+            "time": "06:30 PM",
+            "title": "Evening High Tea & Cultural Baul Show",
+            "desc": "Hot tea/coffee with crispy Bengali snacks, live tribal folk dance and Baul music concert by the river lawn."
+          },
+          {
+            "time": "08:30 PM",
+            "title": "Royal Dinner Buffet",
+            "desc": "Multi-cuisine dinner featuring fresh local fish & chicken delicacies at Breathing Roots restaurant."
+          }
+        ]
+      },
+      {
+        "dayNumber": 2,
+        "dayTitle": "Deep Forest Creek Safari & Return Journey",
+        "activities": [
+          {
+            "time": "06:30 AM",
+            "title": "Morning Delta Cruise",
+            "desc": "Bed tea/coffee, early morning cruise into Sundarban core delta for birdwatching and wildlife spotting."
+          },
+          {
+            "time": "08:30 AM",
+            "title": "Sudhanyakhali Watchtower Safari",
+            "desc": "Visit Sudhanyakhali watchtower overlooking freshwater pond frequented by tigers, spotted deer & wild boars."
+          },
+          {
+            "time": "09:30 AM",
+            "title": "Buffet Breakfast on Cruiser",
+            "desc": "Luchi, alur dom, boiled eggs, sweets, fresh juice served onboard."
+          },
+          {
+            "time": "11:30 AM",
+            "title": "Dobanki Canopy Walk",
+            "desc": "Walk 20 feet above ground level on the canopy pathway for aerial view of pristine mangrove forest."
+          },
+          {
+            "time": "01:30 PM",
+            "title": "Farewell Gourmet Lunch",
+            "desc": "Traditional lunch served as the vessel cruises back towards Godkhali Jetty."
+          },
+          {
+            "time": "03:30 PM",
+            "title": "Arrival at Godkhali & Transfer to Kolkata",
+            "desc": "Board vehicle for comfortable return journey to Kolkata with sweet memories."
+          }
+        ]
+      }
+    ],
+    "foodMenu": [
+      {
+        "dayNumber": 1,
+        "dayTitle": "Day 1 Meals & Dining",
+        "courses": [
+          {
+            "courseName": "Breakfast",
+            "menuItems": "Sandwich, Sweet, Bisleri, Tea (Only Kolkata to Kolkata Pickup)."
+          },
+          {
+            "courseName": "Special Lunch",
+            "menuItems": "Rice, Dal, Fries, Sabji, Fish 2 Item (Vetki Fish + 1 Other Fish), Chatni, Papad, Salad, Sweet. (Paneer or Dhoka Dalna, only Vegetarian)."
+          },
+          {
+            "courseName": "Evening Snacks",
+            "menuItems": "Chicken Pakora / Veg Pakora, Tea / Coffee."
+          },
+          {
+            "courseName": "Dinner",
+            "menuItems": "Fried Rice, Roti, Sabji, Chilli Chicken / Chicken Kosha, Salad."
+          }
+        ]
+      },
+      {
+        "dayNumber": 2,
+        "dayTitle": "Day 2 Meals & Dining",
+        "courses": [
+          {
+            "courseName": "Buffet Breakfast",
+            "menuItems": "Complimentary Unlimited Multi-Cuisine Buffet Breakfast at Hotel Sonar Bangla (Included with room). Tea / Coffee."
+          },
+          {
+            "courseName": "Mid Morning",
+            "menuItems": "Amudi Fish Fry."
+          },
+          {
+            "courseName": "Lunch",
+            "menuItems": "Rice, Dal, Fries, Sabji, Prawn malai curry + 1 Fish Item, Chatni, Papad, Salad. (Paneer or Dhoka Dalna, only Vegetarian)."
+          },
+          {
+            "courseName": "Evening Snacks",
+            "menuItems": "Egg Noodles / Veg Noodles, Pakora / Veg Pakora, Salad, Tea / Coffee."
+          },
+          {
+            "courseName": "Dinner",
+            "menuItems": "Rice, Roti, Dal, Mix veg, Mutton kosha, Salad, (Paneer Item - only Vegetarian)."
+          }
+        ]
+      }
+    ],
+    "helplinePhone": "+91 70014 03498",
+    "featured": true
+  },
+  {
+    "id": "pkg-sonar-2n3d",
+    "name": "Sundarban 2 Night / 3 Days Tour Package with Sonar Bangla Hotel",
+    "slug": "sundarban-2-night-3-days-sonar-bangla-hotel",
+    "subtitle": "Enjoy 2 nights of resort comfort, thrilling core safari and canopy adventures!",
+    "duration": "2 Nights / 3 Days",
+    "price": 17500,
+    "originalPrice": 21500,
+    "category": "Resort Stay",
+    "rating": 4.9,
+    "reviewsCount": 112,
+    "image": "/assets/images/sonar-bangla-hotel-cottage.webp",
+    "bannerImage": "/assets/images/sonarbanglahotel.webp",
+    "gallery": [
+      "/assets/images/sonar-bangla-hotel-cottage.webp",
+      "/assets/images/sonarbanglahotel.webp",
+      "/assets/images/sonar-bangla-hotel-pool.webp",
+      "/assets/images/sonar-bangla-hotel-grounds.webp"
+    ],
+    "status": "Active",
+    "maxGuests": 40,
+    "departure": "Godkhali Ferry Ghat (11:30 AM)",
+    "pickupDrop": "Kolkata (Science City / Airport / Station) & Canning",
+    "mealsSummary": "All Meals from Day 1 Lunch to Day 3 Lunch Included",
+    "minGroupSize": "Min 2 People",
+    "overview": "Immerse yourself in 2 nights of 5-star comfort at Hotel Sonar Bangla Sundarban with full-day core reserve safaris, Dobanki Canopy Walk, Panchamukhani Confluence, and village eco walk.",
+    "highlightQuote": "“Enjoy 2 nights of resort comfort, thrilling core safari and canopy adventures at Hotel Sonar Bangla!”",
+    "inclusions": [
+      "2 Nights Deluxe/Premium Stay at Hotel Sonar Bangla",
+      "All Meals from Day 1 Lunch to Day 3 Lunch Included",
+      "Full Day Core Safari to Dobanki, Sudhanyakhali, Panchamukhani",
+      "Cultural Evening Program & Baul Folk Music",
+      "Resort Infinity Pool, Gym, and Riverfront Deck Access",
+      "Government Forest Permits, Cruise Crew & Naturalist Guide"
+    ],
+    "exclusions": [
+      "Personal expenses (laundry, room service, telephone calls)",
+      "Alcoholic drinks, aerated sodas & mineral water outside buffet hours",
+      "Professional Camera & Camcorder permits levied by Forest Department",
+      "Tips, porterage and gratuities to resort staff & boat drivers",
+      "Optional resort spa treatments & motorized water activities",
+      "Travel insurance or emergency medical expense coverage"
+    ],
+    "thingsToCarry": [
+      "Original Photo ID Proof (Aadhaar / Voter ID / Passport)",
+      "Comfortable Cotton Clothes & Walking Shoes",
+      "Sunscreen Lotion, Sunglasses & Sun Hat",
+      "Personal Medicines & Basic First Aid Kit",
+      "Binoculars & Camera with Extra Memory Card",
+      "Insect Repellent Cream"
+    ],
+    "childPolicy": [],
+    "importantNotes": [],
+    "itinerary": [
+      {
+        "dayNumber": 1,
+        "dayTitle": "Kolkata to Sundarban Delta & Sonar Bangla Check-in",
+        "activities": [
+          {
+            "time": "08:30 AM",
+            "title": "Departure from Kolkata",
+            "desc": "AC vehicle journey from Kolkata to Godkhali through picturesque Bengal countryside."
+          },
+          {
+            "time": "11:30 AM",
+            "title": "Godkhali Jetty Cruise",
+            "desc": "Embark on cruiser vessel with refreshing welcome coconut water."
+          },
+          {
+            "time": "01:30 PM",
+            "title": "Check-in at Hotel Sonar Bangla",
+            "desc": "Welcome reception, suite room check-in, and authentic Bengali buffet lunch."
+          },
+          {
+            "time": "03:30 PM",
+            "title": "Bird Sanctuary Safari",
+            "desc": "Cruise into Sajnekhali Bird Sanctuary, watchtower and museum visit."
+          },
+          {
+            "time": "06:30 PM",
+            "title": "Cultural Baul Night",
+            "desc": "Folk performance, bonfire by the riverbank, and hot evening snacks."
+          },
+          {
+            "time": "08:30 PM",
+            "title": "Grand Resort Dinner",
+            "desc": "Deluxe dinner buffet at Breathing Roots restaurant, overnight stay."
+          }
+        ]
+      },
+      {
+        "dayNumber": 2,
+        "dayTitle": "Full-Day Core Safari, Dobanki Canopy Walk & Tiger Trail",
+        "activities": [
+          {
+            "time": "06:00 AM",
+            "title": "Early Morning Jungle Cruise",
+            "desc": "Venture into deep mangrove creeks of Pirkhali, Gajikhali and Deulbharani."
+          },
+          {
+            "time": "08:30 AM",
+            "title": "Sudhanyakhali Watchtower",
+            "desc": "Wildlife observation from strategic watchtower."
+          },
+          {
+            "time": "10:30 AM",
+            "title": "Panchamukhani Confluence",
+            "desc": "Cruising through the majestic 5-river junction and Dolphin creek."
+          },
+          {
+            "time": "12:30 PM",
+            "title": "Dobanki Canopy Walkway",
+            "desc": "Half-kilometer canopy walk at 20 ft elevation."
+          },
+          {
+            "time": "02:00 PM",
+            "title": "Buffet Lunch on River Cruise",
+            "desc": "Warm Bengali spread served onboard while cruising along quiet channels."
+          },
+          {
+            "time": "05:00 PM",
+            "title": "Sunset Return to Resort",
+            "desc": "Return to Sonar Bangla, leisure time by the infinity pool."
+          },
+          {
+            "time": "08:30 PM",
+            "title": "Barbeque & Royal Dinner",
+            "desc": "Tandoori starters & chef's special dinner, overnight stay."
+          }
+        ]
+      },
+      {
+        "dayNumber": 3,
+        "dayTitle": "Village Walk, Mangrove Creek Safari & Return to Kolkata",
+        "activities": [
+          {
+            "time": "07:00 AM",
+            "title": "Village Eco Walk",
+            "desc": "Guided walk to experience Sundarban village life, local crafts, and organic farms."
+          },
+          {
+            "time": "08:30 AM",
+            "title": "Resort Breakfast Buffet",
+            "desc": "Lavish multi-cuisine breakfast at resort."
+          },
+          {
+            "time": "10:30 AM",
+            "title": "Check-out & Final Creek Cruise",
+            "desc": "Cruise towards Godkhali while scanning banks for basking estuarine crocodiles."
+          },
+          {
+            "time": "01:00 PM",
+            "title": "Lunch on Cruiser",
+            "desc": "Closing feast onboard before reaching Godkhali Ferry Ghat."
+          },
+          {
+            "time": "02:30 PM",
+            "title": "Disembarkation & Transfer to Kolkata",
+            "desc": "AC vehicle ride returning to Kolkata by evening."
+          }
+        ]
+      }
+    ],
+    "foodMenu": [
+      {
+        "dayNumber": 1,
+        "dayTitle": "Day 1 Meals & Dining",
+        "courses": [
+          {
+            "courseName": "Breakfast",
+            "menuItems": "Sandwich, Sweet, Bisleri, Tea (Only Kolkata to Kolkata Pickup)."
+          },
+          {
+            "courseName": "Special Lunch",
+            "menuItems": "Rice, Dal, Fries, Sabji, Fish 2 Item (Vetki Fish + 1 Other Fish), Chatni, Papad, Salad, Sweet. (Paneer or Dhoka Dalna - only Vegetarian)."
+          },
+          {
+            "courseName": "Evening Snacks",
+            "menuItems": "Chicken Pakora / Veg Pakora, Tea / Coffee."
+          },
+          {
+            "courseName": "Dinner",
+            "menuItems": "Fried Rice, Roti, Sabji, Chilli Chicken / Chicken Kosha, Salad."
+          }
+        ]
+      },
+      {
+        "dayNumber": 2,
+        "dayTitle": "Day 2 Meals & Dining",
+        "courses": [
+          {
+            "courseName": "Buffet Breakfast",
+            "menuItems": "Complimentary Unlimited Multi-Cuisine Buffet Breakfast at Hotel Sonar Bangla (Included with room). Tea / Coffee."
+          },
+          {
+            "courseName": "Mid Morning",
+            "menuItems": "Amudi Fish Fry."
+          },
+          {
+            "courseName": "Special Lunch",
+            "menuItems": "Rice, Dal, Fries, Sabji, Prawn malai curry + 1 Fish Item, Chatni, Papad, Salad. (Paneer or Dhoka Dalna, only Vegetarian)."
+          },
+          {
+            "courseName": "Evening Snacks",
+            "menuItems": "Egg Noodles / Veg Noodles, Pakora / Veg Pakora, Salad, Tea / Coffee."
+          },
+          {
+            "courseName": "Dinner",
+            "menuItems": "Rice, Roti, Dal, Mix veg, Mutton kosha, Salad, (Paneer Item - only Vegetarian)."
+          }
+        ]
+      },
+      {
+        "dayNumber": 3,
+        "dayTitle": "Day 3 Meals & Dining",
+        "courses": [
+          {
+            "courseName": "Buffet Breakfast",
+            "menuItems": "Complimentary Unlimited Multi-Cuisine Buffet Breakfast at Hotel Sonar Bangla (Included with room)."
+          },
+          {
+            "courseName": "Special Lunch",
+            "menuItems": "Chicken Biryani / Salad / Water bottle 500 ml. Or Rice / Dal / Sabji / Chicken Kosha or Fish / Salad. (On the way)."
+          },
+          {
+            "courseName": "Veg Items",
+            "menuItems": "Veg Manchurian, Veg Fried Rice (menu may change if necessary)."
+          }
+        ]
+      }
+    ],
+    "helplinePhone": "+91 70014 03498",
+    "featured": true
   }
 ];
 
@@ -1298,7 +1712,7 @@ export const initialAdminRooms: AdminHotelRoom[] = [
     totalRooms: 16,
     availableRooms: 6,
     status: "Available",
-    image: "/assets/images/sonarbanglahotel.jpg",
+    image: "/assets/images/sonarbanglahotel.webp",
     amenities: ["River Facing Balcony", "Air Conditioned", "Buffet Breakfast", "Swimming Pool Access", "Free Wi-Fi"],
   },
   {
@@ -1311,7 +1725,7 @@ export const initialAdminRooms: AdminHotelRoom[] = [
     totalRooms: 8,
     availableRooms: 2,
     status: "Available",
-    image: "/assets/images/sonarbanglahotel.jpg",
+    image: "/assets/images/sonarbanglahotel.webp",
     amenities: ["Spacious Living Area", "Jacuzzi", "Forest & River Panorama", "Butler Service", "24/7 Dining"],
   },
   {
@@ -1324,7 +1738,7 @@ export const initialAdminRooms: AdminHotelRoom[] = [
     totalRooms: 20,
     availableRooms: 9,
     status: "Available",
-    image: "/assets/images/sonarbanglahotel.jpg",
+    image: "/assets/images/sonarbanglahotel.webp",
     amenities: ["Garden View", "Air Conditioning", "LED TV", "Tea/Coffee Maker", "Attached Luxury Bath"],
   },
   {
@@ -1337,7 +1751,7 @@ export const initialAdminRooms: AdminHotelRoom[] = [
     totalRooms: 4,
     availableRooms: 0,
     status: "Sold Out",
-    image: "/assets/images/sonarbanglahotel.jpg",
+    image: "/assets/images/sonarbanglahotel.webp",
     amenities: ["Private Lawn", "Direct Jetty Access", "Personal Chef", "Complimentary High Tea", "Eco-friendly Wooden Interior"],
   },
 
@@ -1695,7 +2109,7 @@ export const initialAdminMenuItems: AdminMenuItem[] = [
     category: "Bengali Non-Veg",
     priceTag: "Included in Package",
     tag: "Royal Delicacy",
-    image: "/assets/images/Punjabi-Mutton-Curry-5.jpg",
+    image: "/assets/images/Punjabi-Mutton-Curry-5.webp",
     description: "Tender goat meat slow-cooked with golden potatoes & authentic Bengali garam masala.",
     isChefSpecial: true,
     status: "Active",
@@ -1706,7 +2120,7 @@ export const initialAdminMenuItems: AdminMenuItem[] = [
     category: "Bengali Fish & Seafood",
     priceTag: "Included in Package",
     tag: "Monsoon Special",
-    image: "/assets/images/Ilish-Sorshe.jpg",
+    image: "/assets/images/Ilish-Sorshe.webp",
     description: "Fresh Padma/Hooghly river Hilsa steamed with freshly ground mustard & green chillies.",
     isChefSpecial: true,
     status: "Active",
@@ -1717,7 +2131,7 @@ export const initialAdminMenuItems: AdminMenuItem[] = [
     category: "Bengali Fish & Seafood",
     priceTag: "Included in Package",
     tag: "Fresh Catch",
-    image: "/assets/images/Bhetki-Curry.jpeg",
+    image: "/assets/images/Bhetki-Curry.webp",
     description: "Fresh river bhetki fish cutlets simmered in mustard and fragrant panch phoron gravy.",
     isChefSpecial: true,
     status: "Active",
@@ -1728,7 +2142,7 @@ export const initialAdminMenuItems: AdminMenuItem[] = [
     category: "Bengali Fish & Seafood",
     priceTag: "Included in Package",
     tag: "Signature Dish",
-    image: "/assets/images/Prawn-Malai-Curry.jpg",
+    image: "/assets/images/Prawn-Malai-Curry.webp",
     description: "Luscious gold tiger prawns cooked in creamy coconut milk and aromatic spices.",
     isChefSpecial: true,
     status: "Active",
@@ -1860,7 +2274,7 @@ export const initialAdminPages: AdminPageContent[] = [
     heroTitle: "Luxury Eco Expeditions in the World's Largest Mangrove Delta",
     heroSubtitle: "Experience Royal Bengal Tiger sightings, boutique river cruisers, gourmet dining, and 5-star Hotel Sonar Bangla hospitality.",
     heroBadge: "Official Sundarban Tourism Partner",
-    heroBackgroundImage: "/assets/images/royal-bengal-tiger.jpg",
+    heroBackgroundImage: "/assets/images/royal-bengal-tiger.webp",
     metaDescription: "Sundarban Luxury Tour packages, 5-star river safaris, and luxury resort stays in the Sundarbans mangrove forest.",
     sections: [
       {
@@ -1962,7 +2376,7 @@ export const initialAdminPages: AdminPageContent[] = [
     heroTitle: "Hotel Sonar Bangla Sundarban — 5-Star Riverfront Luxury",
     heroSubtitle: "Immerse yourself in lush landscaped gardens, infinity swimming pool, multi-cuisine dining, and luxury suites facing the calm mangrove waters.",
     heroBadge: "Exclusive Resort Partner",
-    heroBackgroundImage: "/assets/images/sonarbanglahotel.jpg",
+    heroBackgroundImage: "/assets/images/sonarbanglahotel.webp",
     metaDescription: "Book luxury rooms, presidential suites, and villa cottages at Hotel Sonar Bangla resort in the Sundarbans.",
     sections: [
       {
@@ -2177,7 +2591,7 @@ export const initialAdminGallery: AdminGalleryItem[] = [
   },
   {
     id: "gal-3",
-    src: "/assets/images/spotted-deer.jpg",
+    src: "/assets/images/spotted-deer.webp",
     alt: "Spotted chital deer herd standing among mangrove roots",
     title: "Spotted Deer in Mangroves",
     location: "Sundarban National Park",
@@ -2188,7 +2602,7 @@ export const initialAdminGallery: AdminGalleryItem[] = [
   },
   {
     id: "gal-4",
-    src: "/assets/images/royal-bengal-tiger.jpg",
+    src: "/assets/images/royal-bengal-tiger.webp",
     alt: "Majestic Royal Bengal Tiger standing along the mangrove riverbank",
     title: "Royal Bengal Tiger",
     location: "Sundarban Tiger Reserve",
@@ -2210,7 +2624,7 @@ export const initialAdminGallery: AdminGalleryItem[] = [
   },
   {
     id: "gal-6",
-    src: "/assets/images/estuary-sunset.jpg",
+    src: "/assets/images/estuary-sunset.webp",
     alt: "Golden sunset over the Sundarban river estuary with wooden boat",
     title: "Golden Estuary Sunset",
     location: "Matla River Delta",
@@ -2232,7 +2646,7 @@ export const initialAdminGallery: AdminGalleryItem[] = [
   },
   {
     id: "gal-8",
-    src: "/assets/images/sonarbanglahotel.jpg",
+    src: "/assets/images/sonarbanglahotel.webp",
     alt: "Hotel Sonar Bangla Sundarban luxury resort front view",
     title: "Hotel Sonar Bangla 5-Star Resort",
     location: "Gosaba, Sundarban",

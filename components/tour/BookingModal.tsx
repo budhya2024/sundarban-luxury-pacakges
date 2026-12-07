@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo, useRef } from "react";
+import { createPortal } from "react-dom";
 import {
   X,
   User,
@@ -13,6 +14,7 @@ import {
   Check,
   ShieldCheck,
   Clock,
+  Compass,
 } from "lucide-react";
 
 import { useAdmin } from "@/context/AdminContext";
@@ -24,6 +26,8 @@ import {
   validatePhone,
   validateTravelDate,
   validateGuests,
+  sanitizeGuestCountInput,
+  handleGuestCountKeyDown,
   TourBookingValidationErrors,
 } from "@/lib/validation";
 
@@ -32,6 +36,7 @@ export interface BookingModalProps {
   onClose: () => void;
   packageName?: string;
   pricePerPerson?: number;
+  allowPackageSelect?: boolean;
 }
 
 export function BookingModal({
@@ -39,7 +44,9 @@ export function BookingModal({
   onClose,
   packageName = "Sundarban 2 Nights 3 Days Complete Tiger Trail Expedition",
   pricePerPerson = 4999,
+  allowPackageSelect = false,
 }: BookingModalProps) {
+  const [chosenPackage, setChosenPackage] = useState<string>("");
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
@@ -55,8 +62,19 @@ export function BookingModal({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [confirmedCode, setConfirmedCode] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
-  const { addBooking } = useAdmin();
+  const { addBooking, packages } = useAdmin();
   const dateInputRef = useRef<HTMLInputElement>(null);
+
+  const availablePackages = useMemo(
+    () => packages.filter((p) => p.status !== "Draft" && p.status !== "Archived"),
+    [packages]
+  );
+
+  const activePackageName = allowPackageSelect ? chosenPackage : packageName;
+  const matchedSelectedPkg = availablePackages.find(
+    (p) => p.name === activePackageName
+  );
+  const activePricePerPerson = matchedSelectedPkg?.price ?? pricePerPerson;
 
   // Validate individual field on change / blur
   const validateSingleField = (field: string, value: any) => {
@@ -88,9 +106,10 @@ export function BookingModal({
   };
 
   const handleChange = (field: string, value: string) => {
-    setFormData((prev) => ({ ...prev, [field]: value }));
+    const nextValue = field === "guests" ? sanitizeGuestCountInput(value) : value;
+    setFormData((prev) => ({ ...prev, [field]: nextValue }));
     if (touched[field]) {
-      validateSingleField(field, value);
+      validateSingleField(field, nextValue);
     }
   };
 
@@ -171,19 +190,29 @@ export function BookingModal({
     return `${year}-${month}-${day}`;
   }, []);
 
-  if (!isOpen) return null;
+  if (!isOpen || typeof document === "undefined") return null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     // Mark all fields as touched
     setTouched({
+      packageName: true,
       fullName: true,
       email: true,
       phoneNumber: true,
       travelDate: true,
       guests: true,
     });
+
+    if (allowPackageSelect && !chosenPackage.trim()) {
+      setErrors((prev) => ({
+        ...prev,
+        packageName: "Please select a package.",
+      }));
+      setErrorMessage("Please select a package.");
+      return;
+    }
 
     // Validate all fields
     const validation = validateTourBooking({
@@ -192,7 +221,7 @@ export function BookingModal({
       phoneNumber: formData.phoneNumber,
       travelDate: formData.travelDate,
       guests: formData.guests,
-      packageName,
+      packageName: activePackageName,
     });
 
     if (!validation.isValid) {
@@ -206,7 +235,7 @@ export function BookingModal({
     setErrorMessage("");
 
     const guestCount = parseInt(formData.guests, 10) || 1;
-    const totalCalc = pricePerPerson * guestCount;
+    const totalCalc = activePricePerPerson * guestCount;
 
     try {
       const res = await fetch("/api/bookings", {
@@ -216,12 +245,12 @@ export function BookingModal({
           fullName: formData.fullName.trim(),
           email: formData.email.trim().toLowerCase(),
           phoneNumber: formData.phoneNumber.trim(),
-          packageName,
+          packageName: activePackageName,
           travelDate: formData.travelDate,
           guests: guestCount,
           totalAmount: totalCalc,
           type: "Tour Package",
-          specialRequests: `Direct reservation request for ${packageName}.`,
+          specialRequests: `Direct reservation request for ${activePackageName}.`,
         }),
       });
 
@@ -259,9 +288,9 @@ export function BookingModal({
     onClose();
   };
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-[999] flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs animate-in fade-in duration-200"
+      className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs animate-in fade-in duration-200"
       onClick={isSubmitted ? handleReset : onClose}
       aria-modal="true"
       role="dialog"
@@ -288,16 +317,67 @@ export function BookingModal({
                 Book My Trip
               </h2>
               <p className="text-slate-600 text-xs sm:text-sm mt-1.5 leading-relaxed">
-                You are reserving{" "}
-                <strong className="text-foreground font-bold">
-                  {packageName}
-                </strong>
-                . Fill in your details below and our safari concierge will confirm your tour within 24 hours.
+                {activePackageName ? (
+                  <>
+                    You are reserving{" "}
+                    <strong className="text-foreground font-bold">
+                      {activePackageName}
+                    </strong>
+                    . Fill in your details below and our safari concierge will confirm your tour within 24 hours.
+                  </>
+                ) : (
+                  "Select a package and fill in your details below and our safari concierge will confirm your tour within 24 hours."
+                )}
               </p>
             </div>
 
             {/* Booking Form */}
             <form onSubmit={handleSubmit} noValidate className="space-y-4">
+              {allowPackageSelect && (
+                <div>
+                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                    Select Package <span className="text-rose-500">*</span>
+                  </label>
+                  <div className="relative flex items-center">
+                    <span className="absolute left-3.5 text-slate-400 pointer-events-none">
+                      <Compass className="w-4 h-4" />
+                    </span>
+                    <select
+                      required
+                      value={chosenPackage}
+                      onChange={(e) => {
+                        setChosenPackage(e.target.value);
+                        setErrors((prev) => ({ ...prev, packageName: undefined }));
+                      }}
+                      onBlur={() => setTouched((prev) => ({ ...prev, packageName: true }))}
+                      className={`w-full pl-10 pr-4 py-2.5 bg-slate-50 border rounded-[4px] text-sm focus:bg-white focus:outline-none transition-all cursor-pointer ${
+                        chosenPackage ? "text-slate-800 font-medium" : "text-slate-400"
+                      } ${
+                        touched.packageName && errors.packageName
+                          ? "border-rose-400 bg-rose-50/20 ring-1 ring-rose-400 focus:border-rose-500"
+                          : "border-slate-200 focus:border-primary focus:ring-1 focus:ring-primary"
+                      }`}
+                    >
+                      <option value="">Select Package</option>
+                      {availablePackages.length > 0 ? (
+                        availablePackages.map((pkg) => (
+                          <option key={pkg.id || pkg.slug} value={pkg.name}>
+                            {pkg.name}
+                          </option>
+                        ))
+                      ) : (
+                        <option value={packageName}>{packageName}</option>
+                      )}
+                    </select>
+                  </div>
+                  {touched.packageName && errors.packageName && (
+                    <p className="mt-1 text-xs text-rose-600 font-medium">
+                      {errors.packageName}
+                    </p>
+                  )}
+                </div>
+              )}
+
               {/* Full Name */}
               <div>
                 <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
@@ -389,23 +469,23 @@ export function BookingModal({
                 </div>
               </div>
 
-              {/* Travel Date & Guests Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              {/* Travel Date & Guests Grid (Always 2 columns on one row) */}
+              <div className="grid grid-cols-2 gap-3 sm:gap-3.5">
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                  <label className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5 whitespace-nowrap">
                     Travel Date <span className="text-rose-500">*</span>
                   </label>
                   <div
                     onClick={handleDateClick}
-                    className={`relative flex items-center bg-slate-50 border rounded-[4px] py-2.5 px-3.5 cursor-pointer group focus-within:bg-white transition-all h-[42px] ${
+                    className={`relative flex items-center bg-slate-50 border rounded-[4px] py-2 px-2.5 sm:px-3.5 cursor-pointer group focus-within:bg-white transition-all h-[42px] ${
                       touched.travelDate && errors.travelDate
                         ? "border-rose-400 bg-rose-50/20 ring-1 ring-rose-400"
                         : "border-slate-200 focus-within:border-primary"
                     }`}
                   >
-                    <Calendar className="w-4 h-4 text-slate-400 mr-2.5 flex-shrink-0 group-hover:text-primary transition-colors" />
+                    <Calendar className="w-4 h-4 text-slate-400 mr-2 sm:mr-2.5 flex-shrink-0 group-hover:text-primary transition-colors" />
                     <span
-                      className={`text-sm select-none truncate flex-1 ${
+                      className={`text-xs sm:text-sm select-none truncate flex-1 ${
                         formData.travelDate ? "text-slate-800 font-medium" : "text-slate-400"
                       }`}
                     >
@@ -431,23 +511,25 @@ export function BookingModal({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                    Number of Guests <span className="text-rose-500">*</span>
+                  <label className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5 whitespace-nowrap truncate">
+                    Select Guests <span className="text-rose-500">*</span>
                   </label>
                   <div className="relative flex items-center">
-                    <span className="absolute left-3.5 text-slate-400 pointer-events-none">
+                    <span className="absolute left-2.5 sm:left-3.5 text-slate-400 pointer-events-none">
                       <Users className="w-4 h-4" />
                     </span>
                     <input
                       type="number"
+                      inputMode="numeric"
                       min="1"
                       max="50"
                       required
                       value={formData.guests}
+                      onKeyDown={handleGuestCountKeyDown}
                       onChange={(e) => handleChange("guests", e.target.value)}
                       onBlur={() => handleBlur("guests")}
                       placeholder="2"
-                      className={`w-full pl-10 pr-4 py-2.5 bg-slate-50 border rounded-[4px] text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none transition-all ${
+                      className={`w-full h-[42px] pl-8 sm:pl-10 pr-2.5 sm:pr-4 py-2 bg-slate-50 border rounded-[4px] text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none transition-all ${
                         touched.guests && errors.guests
                           ? "border-rose-400 bg-rose-50/20 ring-1 ring-rose-400 focus:border-rose-500"
                           : "border-slate-200 focus:border-primary focus:ring-1 focus:ring-primary"
@@ -505,7 +587,7 @@ export function BookingModal({
           /* Confirmation Success State */
           <BookingConfirmationCard
             details={{
-              hotelOrPackageName: packageName,
+              hotelOrPackageName: activePackageName,
               checkInDate: formData.travelDate,
               guests: parseInt(formData.guests, 10) || 2,
               bookingId: confirmedCode || undefined,
@@ -513,7 +595,7 @@ export function BookingModal({
               guestName: formData.fullName,
               guestPhone: formData.phoneNumber,
               whatsAppUrl: `https://wa.me/917001403498?text=${encodeURIComponent(
-                `*Sundarban Luxury Package - Trip Booking Request*\nPackage: ${packageName}\nTravel Date: ${formData.travelDate || "To be confirmed"}\nGuests: ${formData.guests}\nGuest Name: ${formData.fullName}\nContact: ${formData.phoneNumber}\nBooking Ref: ${confirmedCode || "Pending"}\n\nHello, I submitted a booking request on your website. Please confirm my reservation.`
+                `*Sundarban Luxury Package - Trip Booking Request*\nPackage: ${activePackageName}\nTravel Date: ${formData.travelDate || "To be confirmed"}\nGuests: ${formData.guests}\nGuest Name: ${formData.fullName}\nContact: ${formData.phoneNumber}\nBooking Ref: ${confirmedCode || "Pending"}\n\nHello, I submitted a booking request on your website. Please confirm my reservation.`
               )}`,
             }}
             onViewBooking={handleReset}
@@ -523,7 +605,8 @@ export function BookingModal({
           />
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 

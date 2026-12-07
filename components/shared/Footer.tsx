@@ -22,7 +22,7 @@ import { useAdmin } from "@/context/AdminContext";
 const quickLinks = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
-  { label: "Hotel Sonar Bangla", href: "/hotel-sonar-bangla" },
+  // { label: "Hotel Sonar Bangla", href: "/hotel-sonar-bangla" },
   { label: "Photo Gallery", href: "/gallery" },
   { label: "Tour Packages", href: "/packages" },
   { label: "Contact Us", href: "/contact" },
@@ -34,7 +34,7 @@ function FooterSundarbanLogo() {
   return (
     <Link href="/" className="inline-flex items-center">
       <Image
-        src="/assets/images/brand-logo.png"
+        src="/assets/images/brand-logo.webp"
         alt="Sundarban Luxury Package"
         width={180}
         height={50}
@@ -250,7 +250,7 @@ export function Footer() {
         </div>
 
         {/* 3. Horizontal SEO Footer Links Section */}
-        <div className="border-t border-white/10 py-6 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        {/* <div className="border-t border-white/10 py-6 text-xs sm:text-sm text-slate-300 leading-relaxed">
           <div className="flex flex-wrap items-center justify-start gap-x-2.5 gap-y-2 text-left">
             {footerSeoLinks.map((item, idx) => (
               <React.Fragment key={idx}>
@@ -264,10 +264,10 @@ export function Footer() {
               </React.Fragment>
             ))}
           </div>
-        </div>
+        </div> */}
 
         {/* 4. Bottom Copyright & Legal Links */}
-        <div className="border-t border-white/10 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-200">
+        <div className="border-t border-white/10 pt-6 pb-24 md:py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-200">
           <p className="text-center sm:text-left">
             Copyright &copy; {new Date().getFullYear()} Sundarban Luxury Package. All Rights Reserved.
           </p>

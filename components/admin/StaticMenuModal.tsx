@@ -44,7 +44,7 @@ export function StaticMenuModal({
       setName("");
       setTagline("");
       setDescription("");
-      setPhoto("/assets/images/Punjabi-Mutton-Curry-5.jpg");
+      setPhoto("/assets/images/Punjabi-Mutton-Curry-5.webp");
       setFileName(null);
     }
     setError(null);

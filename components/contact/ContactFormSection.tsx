@@ -35,7 +35,7 @@ export function ContactFormSection() {
     fullName: "",
     email: "",
     phone: "",
-    subject: "2N/3D Tiger Trail Safari Inquiry",
+    subject: "",
     message: "",
     honeypot: "",
   });
@@ -241,7 +241,7 @@ export function ContactFormSection() {
                       fullName: "",
                       email: "",
                       phone: "",
-                      subject: "2N/3D Tiger Trail Safari Inquiry",
+                      subject: "",
                       message: "",
                       honeypot: "",
                     });
@@ -277,7 +277,7 @@ export function ContactFormSection() {
                     <div className="relative">
                       <input
                         type="text"
-                        placeholder="e.g. Robert Williams"
+                        placeholder="Enter your full name"
                         value={formData.fullName}
                         onChange={(e) => handleChange("fullName", e.target.value)}
                         onBlur={() => handleBlur("fullName")}
@@ -311,7 +311,7 @@ export function ContactFormSection() {
                     <div className="relative">
                       <input
                         type="email"
-                        placeholder="robert@example.com"
+                        placeholder="Enter your email address"
                         value={formData.email}
                         onChange={(e) => handleChange("email", e.target.value)}
                         onBlur={() => handleBlur("email")}
@@ -347,7 +347,7 @@ export function ContactFormSection() {
                     <div className="relative">
                       <input
                         type="tel"
-                        placeholder="e.g. +91 98765 43210"
+                        placeholder="Enter your phone number"
                         value={formData.phone}
                         onChange={(e) => handleChange("phone", e.target.value)}
                         onBlur={() => handleBlur("phone")}
@@ -364,14 +364,10 @@ export function ContactFormSection() {
                         </div>
                       )}
                     </div>
-                    {touched.phone && errors.phone ? (
+                    {touched.phone && errors.phone && (
                       <p className="mt-1.5 text-xs text-rose-600 font-medium flex items-center gap-1 animate-in fade-in slide-in-from-top-1">
                         <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                         <span>{errors.phone}</span>
-                      </p>
-                    ) : (
-                      <p className="mt-1 text-[11px] text-slate-400">
-                        Include country code if international (e.g. +91)
                       </p>
                     )}
                   </div>
@@ -383,7 +379,7 @@ export function ContactFormSection() {
                     </label>
                     <input
                       type="text"
-                      placeholder="e.g. 2N/3D Safari Booking Inquiry"
+                      placeholder="Enter subject"
                       value={formData.subject}
                       onChange={(e) => handleChange("subject", e.target.value)}
                       onBlur={() => handleBlur("subject")}
@@ -415,7 +411,7 @@ export function ContactFormSection() {
                   <div className="relative">
                     <textarea
                       rows={5}
-                      placeholder="Please tell us your preferred travel dates, number of guests, pickup location, or any special requests (dietary, senior citizen, photography)..."
+                      placeholder="Write your message..."
                       value={formData.message}
                       onChange={(e) => handleChange("message", e.target.value)}
                       onBlur={() => handleBlur("message")}

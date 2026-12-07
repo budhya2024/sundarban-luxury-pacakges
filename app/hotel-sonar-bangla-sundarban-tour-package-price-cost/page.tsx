@@ -245,7 +245,7 @@ export default function SonarBanglaPriceCostPage() {
               <div className="lg:col-span-5 relative">
                 <div className="relative h-80 sm:h-96 lg:h-[400px] w-full rounded-2xl overflow-hidden shadow-2xl border-4 border-white group">
                   <Image
-                    src="/assets/images/sonar-bangla-hotel-ambience.jpg"
+                    src="/assets/images/sonar-bangla-hotel-ambience.webp"
                     alt="Hotel Sonar Bangla Sundarban Luxury Resort Ambience"
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-700"
@@ -288,7 +288,7 @@ export default function SonarBanglaPriceCostPage() {
                 <div className="bg-slate-50 border border-slate-200/90 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
                   <div className="relative h-52 w-full bg-slate-200 overflow-hidden">
                     <Image
-                      src="/assets/images/sonar-bangla-hotel-deluxe.jpg"
+                      src="/assets/images/sonar-bangla-hotel-deluxe.webp"
                       alt="Accommodation - Hotel Sonar Bangla Sundarban"
                       fill
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
@@ -339,7 +339,7 @@ export default function SonarBanglaPriceCostPage() {
                 <div className="bg-slate-50 border border-slate-200/90 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
                   <div className="relative h-52 w-full bg-slate-200 overflow-hidden">
                     <Image
-                      src="/assets/images/Sudhanyakhali-Watch-Tower.jpeg"
+                      src="/assets/images/Sudhanyakhali-Watch-Tower.webp"
                       alt="Jungle safari and boat permit fees"
                       fill
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
@@ -364,7 +364,7 @@ export default function SonarBanglaPriceCostPage() {
                 <div className="bg-slate-50 border border-slate-200/90 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
                   <div className="relative h-52 w-full bg-slate-200 overflow-hidden">
                     <Image
-                      src="/assets/images/food-bevarge.jpeg"
+                      src="/assets/images/food-bevarge.webp"
                       alt="Food & Beverage - Hotel Sonar Bangla Sundarban"
                       fill
                       className="object-cover group-hover:scale-105 transition-transform duration-500"

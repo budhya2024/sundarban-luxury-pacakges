@@ -56,11 +56,11 @@ const seasons: SeasonData[] = [
     spottingRating: "5/5 (Highest)",
     natureDescription:
       "Winter is the ideal time to explore the Sundarbans. Crisp morning mists clear into bright sunny days, and wildlife frequently sunbathes along riverbanks during low tide.",
-    image: "/assets/images/winter.jpg",
+    image: "/assets/images/winter.webp",
     gallery: [
       { src: "/assets/images/royel-bengal-tiger.webp", title: "Bengal Tiger" },
-      { src: "/assets/images/spotted-deer.jpg", title: "Spotted Deer" },
-      { src: "/assets/images/sundarbantourphoto.jpeg", title: "Winter Safari" },
+      { src: "/assets/images/spotted-deer.webp", title: "Spotted Deer" },
+      { src: "/assets/images/sundarbantourphoto.webp", title: "Winter Safari" },
     ],
     keyFauna: [
       "Royal Bengal Tiger Basking",
@@ -86,11 +86,11 @@ const seasons: SeasonData[] = [
     spottingRating: "4.5/5 (High)",
     natureDescription:
       "During summer, wildlife gathers around fresh-water ponds inside watchtowers like Sudhanyakhali and Dobanki, making it a rewarding season for dedicated wildlife enthusiasts.",
-    image: "/assets/images/summer.jpg",
+    image: "/assets/images/summer.webp",
     gallery: [
-      { src: "/assets/images/Sudhanyakhali-Watch-Tower.jpeg", title: "Watchtower View" },
-      { src: "/assets/images/tiger-photo.jpg", title: "Tiger at Waterhole" },
-      { src: "/assets/images/mangrove.jpeg", title: "River Channel" },
+      { src: "/assets/images/Sudhanyakhali-Watch-Tower.webp", title: "Watchtower View" },
+      { src: "/assets/images/tiger-photo.webp", title: "Tiger at Waterhole" },
+      { src: "/assets/images/mangrove.webp", title: "River Channel" },
     ],
     keyFauna: [
       "Tigers at Sweet-Water Ponds",
@@ -116,11 +116,11 @@ const seasons: SeasonData[] = [
     spottingRating: "4/5 (Good)",
     natureDescription:
       "The monsoons rejuvenate the mangrove ecosystem. Thousands of waterbirds nest at the Sajnekhali Bird Sanctuary amidst lush emerald canopies and misty waterways.",
-    image: "/assets/images/monsoon-sundarban.jpeg",
+    image: "/assets/images/monsoon-sundarban.webp",
     gallery: [
-      { src: "/assets/images/estuary-sunset.jpg", title: "Estuary Sunset" },
-      { src: "/assets/images/sundarban-tiger.jpeg", title: "Misty Waterways" },
-      { src: "/assets/images/sundarban-mangrove-forest.jpg", title: "Emerald Mangroves" },
+      { src: "/assets/images/estuary-sunset.webp", title: "Estuary Sunset" },
+      { src: "/assets/images/sundarban-tiger.webp", title: "Misty Waterways" },
+      { src: "/assets/images/sundarban-mangrove-forest.webp", title: "Emerald Mangroves" },
     ],
     keyFauna: [
       "Breeding Water Birds",

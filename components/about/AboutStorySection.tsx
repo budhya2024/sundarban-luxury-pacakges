@@ -13,7 +13,7 @@ export function AboutStorySection() {
               {/* Main Large Image */}
               <div className="relative h-auto">
                 <Image
-                  src="/assets/images/about-hotel.png"
+                  src="/assets/images/about-hotel.webp"
                   alt="Sundarban Luxury Boat Safari Vessel"
                   width={600}
                   height={600}

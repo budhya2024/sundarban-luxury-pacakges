@@ -47,16 +47,16 @@ const STATIC_PAGES: SearchResultItem[] = [
     badge: "All Tours",
     tags: ["Tours", "Itinerary", "Prices", "Bookings", "Cruises", "Weekend"],
   },
-  {
+  /* {
     id: "page-hotel",
     type: "hotel",
     title: "Hotel Sonar Bangla Resort",
     subtitle: "5-Star riverfront cottages, suites, pool & multicuisine dining.",
     url: "/hotel-sonar-bangla",
     badge: "5-Star Resort",
-    image: "/assets/images/sonarbanglahotel.jpg",
+    image: "/assets/images/sonarbanglahotel.webp",
     tags: ["Hotel", "Sonar Bangla", "Resort", "Cottage", "Pool", "Luxury Stay", "Rooms"],
-  },
+  }, */
   {
     id: "page-gallery",
     type: "page",
@@ -98,7 +98,7 @@ const POPULAR_KEYWORDS = [
 const CATEGORY_TABS: { key: "all" | "package" | "hotel" | "blog"; label: string; icon: any }[] = [
   { key: "all", label: "All", icon: Layers },
   { key: "package", label: "Tours", icon: Compass },
-  { key: "hotel", label: "Resort", icon: Building2 },
+  // { key: "hotel", label: "Resort", icon: Building2 },
   { key: "blog", label: "Guides", icon: FileText },
 ];
 

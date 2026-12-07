@@ -173,13 +173,13 @@ export function AdminHeader({
                 >
                   View Bookings
                 </Link>
-                <Link
+                {/* <Link
                   href="/admin/hotel"
                   onClick={() => setShowNotifications(false)}
                   className="font-bold text-blue-700 hover:underline"
                 >
                   Hotel Inquiries
-                </Link>
+                </Link> */}
               </div>
             </div>
           )}

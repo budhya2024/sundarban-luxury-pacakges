@@ -86,7 +86,7 @@ export function PlanTripSection() {
           <div className="lg:col-span-6 flex items-center justify-center lg:justify-start">
             <div className="relative">
               <Image
-                src="/assets/images/plan-trips.png"
+                src="/assets/images/plan-trips.webp"
                 alt="Plan Your Sundarban Luxury Safari Trip"
                 width={800}
                 height={800}

@@ -45,7 +45,18 @@ export function RevenueChart() {
   const [pinnedMonthIdx, setPinnedMonthIdx] = useState<number | null>(null);
   const [hoveredSeasonFilter, setHoveredSeasonFilter] = useState<string | null>(null);
 
-  // Dynamically extract all available years from real bookings data + current calendar year
+  const confirmedBookings = useMemo(
+    () =>
+      bookings.filter(
+        (b) =>
+          b.bookingStatus === "Confirmed" ||
+          b.bookingStatus === "Checked In" ||
+          b.bookingStatus === "Completed"
+      ),
+    [bookings]
+  );
+
+  // Dynamically extract all available years from confirmed bookings data + current calendar year
   const availableYears = useMemo(() => {
     const currentYear = new Date().getFullYear(); // 2026
     const yearSet = new Set<number>();
@@ -53,7 +64,7 @@ export function RevenueChart() {
     yearSet.add(currentYear - 1);
     yearSet.add(currentYear + 1);
 
-    bookings.forEach((b) => {
+    confirmedBookings.forEach((b) => {
       const rawDate = b.travelDate || b.createdAt || "";
       if (rawDate) {
         const d = new Date(rawDate);
@@ -64,14 +75,14 @@ export function RevenueChart() {
     });
 
     return Array.from(yearSet).sort((a, b) => b - a);
-  }, [bookings]);
+  }, [confirmedBookings]);
 
   const [selectedYear, setSelectedYear] = useState<string>(new Date().getFullYear().toString());
 
-  // Compute strictly real monthly revenue & bookings filtered by selected year
+  // Compute strictly real monthly revenue & bookings filtered by selected year for confirmed bookings
   const dynamicMonthlyData = useMemo(() => {
     return MONTHS.map((m) => {
-      const matchingBookings = bookings.filter((b) => {
+      const matchingBookings = confirmedBookings.filter((b) => {
         const rawDate = b.travelDate || b.createdAt || "";
         if (!rawDate) return false;
         const d = new Date(rawDate);
@@ -111,7 +122,7 @@ export function RevenueChart() {
         matchingBookings,
       };
     });
-  }, [bookings, selectedYear]);
+  }, [confirmedBookings, selectedYear]);
 
   const maxRevenue = Math.max(...dynamicMonthlyData.map((d) => d.revenue), 1);
   const maxBookings = Math.max(...dynamicMonthlyData.map((d) => d.bookings), 1);
@@ -190,7 +201,7 @@ export function RevenueChart() {
           </div>
           <p className="text-xs text-slate-500 mt-1">
             {viewMode === "revenue"
-              ? "Gross earnings from safari packages, private houseboat charters & resort stays"
+              ? "Confirmed earnings from safari packages, private houseboat charters & resort stays"
               : "Confirmed expedition reservations and seasonal tour occupancy rate"}
           </p>
         </div>

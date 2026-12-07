@@ -1,35 +1,16 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { ChevronUp, PhoneCall } from "lucide-react";
+import React, { useState, useMemo } from "react";
+import { usePathname } from "next/navigation";
+import { PhoneCall, CalendarCheck, ArrowRight } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa6";
 import { useAdmin } from "@/context/AdminContext";
+import { BookingModal } from "@/components/tour/BookingModal";
 
 export function FloatingActions() {
-  const [showScrollTop, setShowScrollTop] = useState(false);
-  const { contactGeneralInfo } = useAdmin();
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 200) {
-        setShowScrollTop(true);
-      } else {
-        setShowScrollTop(false);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  };
+  const pathname = usePathname();
+  const { contactGeneralInfo, packages } = useAdmin();
+  const [isBookingOpen, setIsBookingOpen] = useState(false);
 
   const rawPhone =
     contactGeneralInfo?.helpdeskPhone ||
@@ -43,14 +24,29 @@ export function FloatingActions() {
     "Hello! I am interested in booking a Sundarban Luxury Tour Package. Please provide details."
   )}`;
 
+  const selectedPackage = useMemo(() => {
+    const tourMatch = pathname?.match(/^\/tour\/([^/]+)/);
+    if (tourMatch && tourMatch[1]) {
+      const matched = packages.find((p) => p.slug === tourMatch[1]);
+      if (matched) return matched;
+    }
+    return (
+      packages.find((p) => p.status === "Active" && p.featured) ||
+      packages.find((p) => p.status === "Active") ||
+      packages[0]
+    );
+  }, [pathname, packages]);
+
+  const bookingPkgName =
+    selectedPackage?.name || "Sundarban 2 Nights 3 Days Complete Tiger Trail Expedition";
+  const bookingPkgPrice = selectedPackage?.price || 5499;
+
   return (
     <>
       {/* 1. Right-Middle Floating Call & WhatsApp Action Buttons */}
       <div className="fixed right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 flex flex-col items-end gap-3.5 select-none">
         {/* Floating Call Button */}
         <div className="relative group flex items-center justify-end">
-
-
           <a
             href={telUrl}
             aria-label={`Call Sundarban Luxury Travel Advisor at ${rawPhone}`}
@@ -69,8 +65,6 @@ export function FloatingActions() {
 
         {/* Floating WhatsApp Button */}
         <div className="relative group flex items-center justify-end">
-
-
           <a
             href={whatsappUrl}
             target="_blank"
@@ -82,6 +76,41 @@ export function FloatingActions() {
           </a>
         </div>
       </div>
+
+      {/* 2. Mobile Bottom Floating Navigation Bar: Offer Text & Book Now (Hidden on Desktop) */}
+      <nav
+        aria-label="Quick booking bar"
+        className="fixed bottom-0 inset-x-0 md:hidden z-40 px-3 py-2.5 bg-white/95 backdrop-blur-md border-t border-slate-200/90 shadow-[0_-8px_28px_rgba(15,23,42,0.12)]"
+      >
+        <div className="flex items-center justify-between gap-3 max-w-md mx-auto">
+          <div className="flex-1 min-w-0">
+            <p className=" text-xs sm:text-sm font-black leading-snug tracking-tight bg-gradient-to-r from-[#057a28] via-[#d97706] to-[#057a28] bg-[length:200%_auto] bg-clip-text text-transparent">
+              sundarban tour package.
+              Book Upto 20% Off Winter Offer
+
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setIsBookingOpen(true)}
+            className="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[4px] bg-[#d97706] hover:bg-[#b45309] text-white text-xs sm:text-sm font-extrabold tracking-wide shadow-sm transition-all active:scale-95 cursor-pointer whitespace-nowrap"
+          >
+            <CalendarCheck className="w-4 h-4 shrink-0" />
+            <span>Book Now</span>
+            <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+          </button>
+        </div>
+      </nav>
+
+      {/* Booking Modal Triggered by Floating Bottom Bar */}
+      <BookingModal
+        isOpen={isBookingOpen}
+        onClose={() => setIsBookingOpen(false)}
+        packageName={bookingPkgName}
+        pricePerPerson={bookingPkgPrice}
+        allowPackageSelect
+      />
 
 
     </>

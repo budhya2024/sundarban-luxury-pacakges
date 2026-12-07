@@ -71,7 +71,7 @@ export function NewsArticles() {
                 spaceBetween: 28,
               },
             }}
-            className="news-articles-swiper !overflow-visible pb-12"
+            className="news-articles-swiper !overflow-visible pb-2"
           >
             {articles.map((article) => (
               <SwiperSlide key={article.slug} className="!h-auto flex flex-col w-full cursor-pointer">
@@ -151,6 +151,11 @@ export function NewsArticles() {
           align-items: center;
           justify-content: center;
           gap: 0.5rem;
+        }
+        .news-articles-swiper .swiper-pagination.swiper-pagination-lock,
+        .news-articles-swiper .swiper-pagination:empty,
+        .news-articles-swiper .swiper-pagination:has(> :only-child) {
+          display: none !important;
         }
         .news-articles-swiper .custom-bullet {
           width: 0.55rem;

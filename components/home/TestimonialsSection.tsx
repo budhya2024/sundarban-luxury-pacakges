@@ -20,7 +20,7 @@ export function TestimonialsSection() {
     <section
       className="py-8 md:py-16 relative overflow-hidden"
       style={{
-        backgroundImage: `url('/assets/images/texture-bg.png')`,
+        backgroundImage: `url('/assets/images/texture-bg.webp')`,
         backgroundRepeat: "repeat",
         backgroundSize: "auto",
         backgroundColor: "#fef8e2",

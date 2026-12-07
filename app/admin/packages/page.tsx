@@ -39,13 +39,31 @@ export default function AdminPackagesPage() {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
+  const [categoryFilter, setCategoryFilter] = useState<"All" | "Normal Package" | "Sonar Bangla Package">("All");
   const [viewMode, setViewMode] = useState<"list" | "grid">("list");
   const [modalOpen, setModalOpen] = useState(false);
   const [editingPackage, setEditingPackage] = useState<AdminTourPackage | null>(null);
 
   const { packages, addPackage, updatePackage, deletePackage, showToast } = useAdmin();
 
+  const isSonarBanglaPackage = (pkg: AdminTourPackage) => {
+    if (pkg.category === "Resort Stay") return true;
+    if (pkg.category) return false;
+    return Boolean(
+      pkg.slug?.toLowerCase().includes("sonar-bangla") ||
+        pkg.name?.toLowerCase().includes("sonar bangla")
+    );
+  };
+
   const statuses = ["All", "Active", "Draft", "Archived"];
+  const categories: ("All" | "Normal Package" | "Sonar Bangla Package")[] = [
+    "All",
+    "Normal Package",
+    "Sonar Bangla Package",
+  ];
+
+  const normalPackagesCount = packages.filter((p) => !isSonarBanglaPackage(p)).length;
+  const sonarPackagesCount = packages.filter((p) => isSonarBanglaPackage(p)).length;
 
   const filteredPackages = packages.filter((pkg) => {
     const matchesSearch =
@@ -54,7 +72,12 @@ export default function AdminPackagesPage() {
       pkg.slug.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesStatus =
       statusFilter === "All" || pkg.status === statusFilter;
-    return matchesSearch && matchesStatus;
+    const isSonar = isSonarBanglaPackage(pkg);
+    const matchesCategory =
+      categoryFilter === "All" ||
+      (categoryFilter === "Sonar Bangla Package" && isSonar) ||
+      (categoryFilter === "Normal Package" && !isSonar);
+    return matchesSearch && matchesStatus && matchesCategory;
   });
 
   // Top Metrics
@@ -188,7 +211,35 @@ export default function AdminPackagesPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-
+            {/* Package Category Filters */}
+            <div className="flex items-center gap-1 bg-slate-100 p-1 rounded border border-slate-200 text-xs font-bold">
+              {categories.map((cat) => {
+                const count =
+                  cat === "All"
+                    ? totalPackages
+                    : cat === "Normal Package"
+                      ? normalPackagesCount
+                      : sonarPackagesCount;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setCategoryFilter(cat)}
+                    className={`px-2.5 py-1 rounded transition-colors cursor-pointer whitespace-nowrap ${
+                      categoryFilter === cat
+                        ? cat === "Sonar Bangla Package"
+                          ? "bg-emerald-700 text-white shadow-2xs font-extrabold"
+                          : cat === "Normal Package"
+                            ? "bg-blue-600 text-white shadow-2xs font-extrabold"
+                            : "bg-white text-slate-900 shadow-2xs font-extrabold"
+                        : "text-slate-600 hover:text-slate-900"
+                    }`}
+                  >
+                    {cat} ({count})
+                  </button>
+                );
+              })}
+            </div>
 
             {/* Status Filters */}
             <div className="flex items-center gap-1 bg-slate-100 p-1 rounded border border-slate-200 text-xs font-bold">
@@ -256,6 +307,7 @@ export default function AdminPackagesPage() {
               onClick={() => {
                 setSearchTerm("");
                 setStatusFilter("All");
+                setCategoryFilter("All");
               }}
               className="px-3 py-1.5 rounded bg-slate-100 text-slate-700 font-bold text-xs hover:bg-slate-200 transition-colors"
             >
@@ -268,7 +320,9 @@ export default function AdminPackagesPage() {
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                    <th className="py-3 px-4 w-14">SL No.</th>
                     <th className="py-3 px-4">Package</th>
+                    <th className="py-3 px-4">Category</th>
                     <th className="py-3 px-4">Duration &amp; Capacity</th>
                     <th className="py-3 px-4">Price</th>
                     <th className="py-3 px-4">Status</th>
@@ -276,9 +330,13 @@ export default function AdminPackagesPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  {filteredPackages.map((pkg) => {
+                  {filteredPackages.map((pkg, index) => {
+                    const isSonar = isSonarBanglaPackage(pkg);
                     return (
                       <tr key={pkg.id} className="hover:bg-slate-50/80 transition-colors">
+                        <td className="py-3 px-4 font-bold text-slate-500 whitespace-nowrap">
+                          {index + 1}
+                        </td>
                         <td className="py-3 px-4">
                           <div className="flex items-center gap-3">
                             <div className="relative w-12 h-12 rounded-[3px] overflow-hidden shrink-0 bg-slate-100 border border-slate-200">
@@ -320,6 +378,10 @@ export default function AdminPackagesPage() {
                         </td>
 
 
+
+                        <td className="py-3 px-4 whitespace-nowrap text-xs font-bold text-slate-800">
+                          {isSonar ? "Sonar Bangla Package" : "Normal Package"}
+                        </td>
 
                         <td className="py-3 px-4 whitespace-nowrap">
                           <div className="font-bold text-slate-800">{pkg.duration}</div>
@@ -423,7 +485,7 @@ export default function AdminPackagesPage() {
                       {/* Top Badges */}
                       <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5 flex-wrap">
                         <span className="px-2 py-0.5 rounded-[2px] bg-slate-900/90 text-white font-bold text-[10px] uppercase backdrop-blur-xs">
-                          {pkg.category}
+                          {isSonarBanglaPackage(pkg) ? "Sonar Bangla Package" : "Normal Package"}
                         </span>
                         {pkg.featured && (
                           <span className="px-2 py-0.5 rounded-[2px] bg-[#d97706] text-white font-bold text-[10px] uppercase flex items-center gap-1">

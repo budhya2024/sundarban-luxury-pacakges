@@ -45,19 +45,11 @@ function ImageCard({
       />
 
       {/* Animated Overlay Layer */}
-      <div className="absolute inset-0 bg-[#052e16]/75 backdrop-blur-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-2.5 sm:p-4">
+      <div className="absolute inset-0 bg-[#052e16]/60 backdrop-blur-[1px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-2.5 sm:p-4">
         <div className="flex flex-col items-center justify-center text-center text-white scale-75 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-all duration-300 ease-out">
-          <div className="w-8 h-8 sm:w-11 sm:h-11 rounded-full bg-primary text-white flex items-center justify-center mb-1.5 sm:mb-2 shadow-lg border border-[#fbbf24]/30">
+          <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-primary text-white flex items-center justify-center shadow-lg border border-[#fbbf24]/30">
             <Maximize2 className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
-          {item.location && (
-            <span className="text-[10px] sm:text-[11px] font-bold text-[#fbbf24] uppercase tracking-wider block mb-0.5">
-              {item.location}
-            </span>
-          )}
-          <h4 className="text-xs sm:text-sm font-extrabold text-white leading-snug line-clamp-2 max-w-[150px] sm:max-w-[200px]">
-            {item.title}
-          </h4>
         </div>
       </div>
     </div>
@@ -282,16 +274,8 @@ export function RecentGallery() {
                 unoptimized={activeImage.src?.startsWith("data:")}
               />
             </div>
-            <div className="mt-4 text-center">
-              {activeImage.location && (
-                <p className="text-xs uppercase tracking-widest text-[#fbbf24] font-semibold">
-                  {activeImage.location}
-                </p>
-              )}
-              <h3 className="text-lg md:text-xl font-bold text-white">
-                {activeImage.title}
-              </h3>
-              <p className="text-xs text-zinc-400 mt-1">
+            <div className="mt-3 text-center">
+              <p className="text-xs text-zinc-400">
                 {activeIndex + 1} of {displayItems.length}
               </p>
             </div>

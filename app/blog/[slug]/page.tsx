@@ -324,7 +324,7 @@ export default async function BlogDetailPage({
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{
-            backgroundImage: `url('/assets/images/kingfisher.jpg')`,
+            backgroundImage: `url('/assets/images/kingfisher.webp')`,
           }}
         />
 

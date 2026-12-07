@@ -632,7 +632,7 @@ export default function AdminHotelPage() {
                   >
                     <div className="relative h-48 w-full bg-slate-100 overflow-hidden">
                       <Image
-                        src={photo.imageUrl && photo.imageUrl.trim() ? photo.imageUrl : "/assets/images/sonarbanglahotel.jpg"}
+                        src={photo.imageUrl && photo.imageUrl.trim() ? photo.imageUrl : "/assets/images/sonarbanglahotel.webp"}
                         alt={photo.title || "Resort Photo"}
                         fill
                         className="object-cover group-hover:scale-105 transition-transform duration-500"

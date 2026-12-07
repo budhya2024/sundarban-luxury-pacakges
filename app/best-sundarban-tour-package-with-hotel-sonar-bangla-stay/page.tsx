@@ -134,7 +134,7 @@ export default function BestPackagePage() {
           <div
             className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-all duration-700"
             style={{
-              backgroundImage: "url('/assets/images/sonar-bangla-hotel.jpg')",
+              backgroundImage: "url('/assets/images/sonar-bangla-hotel.webp')",
             }}
           />
 

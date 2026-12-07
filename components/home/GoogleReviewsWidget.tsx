@@ -248,8 +248,8 @@ export function GoogleReviewsWidget({
   googleRating = 4.9,
   googleReviewsCount = 32,
 }: GoogleReviewsWidgetProps) {
-  // Pre-initialize with authentic Google reviews so initial render NEVER shows database or mock data
-  const [reviews, setReviews] = useState<GoogleReviewItem[]>(authenticGoogleReviews);
+  // Pre-initialize with authentic Google reviews (max 5) so initial render NEVER shows database or mock data
+  const [reviews, setReviews] = useState<GoogleReviewItem[]>(() => authenticGoogleReviews.slice(0, 5));
   const [rating, setRating] = useState<number>(googleRating);
   const [reviewsCount, setReviewsCount] = useState<number>(googleReviewsCount);
   const mapUrl = googlePlaceUrl || "https://www.google.com/maps/place/Sundarban+Luxury+Package/@22.1416837,88.8094906,17z/data=!3m1!4b1!4m6!3m5!1s0x3a018b93c291328f:0x9053b19002605ee0!8m2!3d22.1416837!4d88.8094906!16s%2Fg%2F11zxrs2zsc?entry=ttu&g_ep=EgoyMDI2MDkzMC4wIKXMDSoASAFQAw%3D%3D";
@@ -264,7 +264,7 @@ export function GoogleReviewsWidget({
         if (!res.ok) return;
         const data = await res.json();
         if (isMounted && data.success && Array.isArray(data.reviews) && data.reviews.length > 0) {
-          setReviews(data.reviews);
+          setReviews(data.reviews.slice(0, 5));
           if (data.rating) setRating(data.rating);
           if (data.reviewsCount) setReviewsCount(data.reviewsCount);
         }
@@ -278,59 +278,11 @@ export function GoogleReviewsWidget({
     };
   }, [featurableId]);
 
-  const displayReviews = reviews.length > 0 ? reviews : authenticGoogleReviews;
+  const displayReviews = (reviews.length > 0 ? reviews : authenticGoogleReviews).slice(0, 5);
 
   return (
     <div className="w-full">
-      {/* Top Banner: Google Rating Score + Direct Google Maps CTAs */}
-      <div className="w-full max-w-4xl mx-auto mb-8 p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/80 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.06)] flex flex-col md:flex-row items-center justify-between gap-4 md:gap-6">
-        {/* Left Side: Google Icon, Rating, Stars & Verified Badge */}
-        <div className="w-full md:w-auto flex items-center justify-center md:justify-start gap-3.5">
-          <div className="w-12 h-12 rounded-full border border-slate-100 flex items-center justify-center shrink-0 shadow-xs bg-slate-50/80">
-            <GoogleIcon className="w-6 h-6" />
-          </div>
-          <div className="flex flex-col items-start justify-center">
-            <div className="flex items-center gap-2">
-              <span className="text-xl sm:text-2xl font-black text-slate-900 leading-none">
-                {rating.toFixed(1)}
-              </span>
-              <div className="flex items-center gap-0.5 text-amber-500">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
-                ))}
-              </div>
-            </div>
-            <div className="text-xs text-slate-500 font-semibold mt-1 flex items-center gap-1.5 leading-none">
-              <ShieldCheck className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-              <span>Verified Google Business &bull; {reviewsCount}+ Reviews</span>
-            </div>
-          </div>
-        </div>
 
-        {/* Right Side: CTAs (Write a Review & Open Google Maps) */}
-        <div className="w-full md:w-auto grid grid-cols-1 sm:grid-cols-2 gap-2.5 shrink-0 pt-3 md:pt-0 border-t md:border-t-0 border-slate-100">
-          <a
-            href={mapUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-sm bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-xs sm:text-sm font-bold shadow-xs transition-all cursor-pointer"
-          >
-            <GoogleIcon className="w-4 h-4 bg-white rounded-full p-0.5" />
-            <span>Write a Google Review</span>
-            <ExternalLink className="w-3.5 h-3.5 opacity-80" />
-          </a>
-          <a
-            href={mapUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-sm bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-800 text-xs sm:text-sm font-bold transition-colors cursor-pointer border border-slate-200/60"
-          >
-            <MapPin className="w-4 h-4 text-rose-500" />
-            <span>Open Google Maps</span>
-            <ExternalLink className="w-3.5 h-3.5 opacity-60" />
-          </a>
-        </div>
-      </div>
 
       {/* Native Google Reviews Swiper Slider - Clean Professional Grid */}
       <div className="relative">
@@ -446,8 +398,7 @@ export function GoogleReviewsWidget({
             </SwiperSlide>
           ))}
         </Swiper>
-
-
+        <div className="google-swiper-pagination mt-6 flex items-center justify-center gap-2" />
       </div>
     </div>
   );

@@ -93,9 +93,9 @@ const knowledgeGraph = {
       "url": "https://sundarbanluxurypackage.com/",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://sundarbanluxurypackage.com/logo.png",
+        "url": "https://sundarbanluxurypackage.com/logo.webp",
       },
-      "image": "https://sundarbanluxurypackage.com/logo.png",
+      "image": "https://sundarbanluxurypackage.com/logo.webp",
       "email": "sundarbanluxurypackage@gmail.com",
       "telephone": "+917001403498",
       "priceRange": "₹₹₹",

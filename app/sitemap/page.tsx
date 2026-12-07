@@ -99,10 +99,16 @@ export default function SitemapPage() {
           description: "Deep mangrove creeks, village cultural show & watchtowers.",
         },
         {
-          label: "Hotel Sonar Bangla 5-Star Resort Stay Package",
-          href: "/tour/hotel-sonar-bangla-resort-package",
+          label: "Sundarban 1 Night / 2 Days Tour Package with Sonar Bangla Hotel",
+          href: "/tour/sundarban-1-night-2-days-sonar-bangla-hotel",
           badge: "Luxury Resort",
-          description: "Premium resort accommodation with private launch safari.",
+          description: "1 Night resort stay at Hotel Sonar Bangla with 2 forest safaris & all meals.",
+        },
+        {
+          label: "Sundarban 2 Night / 3 Days Tour Package with Sonar Bangla Hotel",
+          href: "/tour/sundarban-2-night-3-days-sonar-bangla-hotel",
+          badge: "Luxury Resort",
+          description: "2 Nights resort comfort at Hotel Sonar Bangla with core safari & canopy adventures.",
         },
         {
           label: "1 Day Sundarban Day Safari Expedition",
@@ -158,7 +164,7 @@ export default function SitemapPage() {
           href: "/about",
           description: "Our company history, eco-tourism principles, boat fleet, and guide staff.",
         },
-        {
+        /* {
           label: "Hotel Sonar Bangla Resort",
           href: "/hotel-sonar-bangla",
           badge: "5-Star Resort",
@@ -169,7 +175,7 @@ export default function SitemapPage() {
           href: "/hotel-sonar-bangla-sundarban-tour-package-price-cost",
           badge: "Price & Cost Guide",
           description: "Complete transparent breakdown of package prices, room rates, inclusions & exclusions.",
-        },
+        }, */
         {
           label: "Tour Packages Catalog",
           href: "/packages",
@@ -294,7 +300,7 @@ export default function SitemapPage() {
       <section className="relative bg-brand-green-dark text-white py-16 lg:py-24 overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: `url('/assets/images/winter.jpg')` }}
+          style={{ backgroundImage: `url('/assets/images/winter.webp')` }}
         />
 
         {/* Black 50% Overlay Layer */}

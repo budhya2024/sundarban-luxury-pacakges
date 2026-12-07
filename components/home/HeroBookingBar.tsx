@@ -25,6 +25,9 @@ import {
   validateEmail,
   validatePhone,
   validateTravelDate,
+  validateGuests,
+  sanitizeGuestCountInput,
+  handleGuestCountKeyDown,
 } from "@/lib/validation";
 
 export function HeroBookingBar() {
@@ -130,6 +133,12 @@ export function HeroBookingBar() {
     const dateErr = validateTravelDate(date);
     if (dateErr) {
       setErrorMessage(dateErr);
+      return;
+    }
+
+    const guestsErr = validateGuests(guests, 1, 50);
+    if (guestsErr) {
+      setErrorMessage(guestsErr);
       return;
     }
 
@@ -291,24 +300,22 @@ Hello, I have submitted a booking request on your website. Please confirm itiner
             {/* Number of Guests */}
             <div className="relative bg-white rounded-md overflow-hidden shadow-xs flex items-center">
               <Users className="w-4 h-4 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none z-10" />
-              <select
+              <input
+                type="number"
+                inputMode="numeric"
+                min={1}
+                max={50}
+                required
                 value={guests}
-                onChange={(e) => setGuests(e.target.value)}
-                className="w-full h-11 sm:h-12 pl-8 pr-5 text-slate-800 text-xs sm:text-[13px] font-medium bg-transparent outline-none focus:ring-2 focus:ring-[#f59e0b] transition-all cursor-pointer appearance-none"
-              >
-                <option value="1">1 Guest</option>
-                <option value="2">2 Guests</option>
-                <option value="3">3 Guests</option>
-                <option value="4">4 Guests</option>
-                <option value="5">5 Guests</option>
-                <option value="6">6+ Guests</option>
-                <option value="10">10+ Group</option>
-              </select>
-              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-1.5 text-slate-500">
-                <svg className="w-3 h-3 fill-current" viewBox="0 0 20 20">
-                  <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" />
-                </svg>
-              </div>
+                onKeyDown={handleGuestCountKeyDown}
+                onChange={(e) => setGuests(sanitizeGuestCountInput(e.target.value))}
+                placeholder="Guests"
+                aria-label="Number of Guests"
+                className="w-full h-11 sm:h-12 pl-8 pr-12 text-slate-800 placeholder:text-slate-500 text-xs sm:text-[13px] font-medium bg-transparent outline-none focus:ring-2 focus:ring-[#f59e0b] transition-all"
+              />
+              <span className="pointer-events-none absolute right-2.5 text-[11px] font-semibold text-slate-400 select-none">
+                Guests
+              </span>
             </div>
 
             {/* Date */}

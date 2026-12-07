@@ -27,7 +27,7 @@ export function RoomModal({
     totalRooms: 10,
     availableRooms: 6,
     status: "Available" as AdminHotelRoom["status"],
-    image: "/assets/images/sonarbanglahotel.jpg",
+    image: "/assets/images/sonarbanglahotel.webp",
     amenitiesText: "River View, AC, Buffet Breakfast, Swimming Pool, Jacuzzi",
   });
 
@@ -55,7 +55,7 @@ export function RoomModal({
         totalRooms: 10,
         availableRooms: 6,
         status: "Available",
-        image: "/assets/images/sonarbanglahotel.jpg",
+        image: "/assets/images/sonarbanglahotel.webp",
         amenitiesText: "River View, AC, Buffet Breakfast, Swimming Pool, Jacuzzi",
       });
     }
@@ -239,7 +239,7 @@ export function RoomModal({
             label="Room Photo Upload"
             helperText="Drag & drop room image, browse computer file, or pick a resort preset"
             presets={[
-              "/assets/images/sonarbanglahotel.jpg",
+              "/assets/images/sonarbanglahotel.webp",
               "/assets/images/hotel/gallery/hotel-sonar-bangla-sundarban-01.jpg",
 
               "/assets/images/hotel/gallery/hotel-sonar-bangla-sundarban-03.jpg",

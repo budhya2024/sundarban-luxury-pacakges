@@ -22,7 +22,7 @@ export default function TermsAndConditionsPage() {
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat "
           style={{
-            backgroundImage: `url('/assets/images/winter.jpg')`,
+            backgroundImage: `url('/assets/images/winter.webp')`,
           }}
         />
 
