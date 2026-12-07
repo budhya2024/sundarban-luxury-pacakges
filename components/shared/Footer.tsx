@@ -57,6 +57,10 @@ const footerSeoLinks = [
     label: "Best Sundarban Tour Package with Hotel Sonar Bangla Stay",
     href: "/best-sundarban-tour-package-with-hotel-sonar-bangla-stay",
   },
+  {
+    label: "Hotel Sonar Bangla Sundarban Tour Package Price & Cost",
+    href: "/hotel-sonar-bangla-sundarban-tour-package-price-cost",
+  },
 ];
 
 export function Footer() {
@@ -250,7 +254,7 @@ export function Footer() {
         </div>
 
         {/* 3. Horizontal SEO Footer Links Section */}
-        {/* <div className="border-t border-white/10 py-6 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <div className="border-t border-white/10 py-6 text-xs sm:text-sm text-slate-300 leading-relaxed">
           <div className="flex flex-wrap items-center justify-start gap-x-2.5 gap-y-2 text-left">
             {footerSeoLinks.map((item, idx) => (
               <React.Fragment key={idx}>
@@ -264,7 +268,7 @@ export function Footer() {
               </React.Fragment>
             ))}
           </div>
-        </div> */}
+        </div>
 
         {/* 4. Bottom Copyright & Legal Links */}
         <div className="border-t border-white/10 pt-6 pb-24 md:py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-200">
