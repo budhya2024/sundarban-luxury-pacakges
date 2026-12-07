@@ -64,6 +64,19 @@ export interface AdminTourPackage {
   featured: boolean;
 }
 
+/** Identifies Resort Stay / Hotel Sonar Bangla tour packages uniformly. */
+export function isSonarBanglaPackage(pkg: {
+  category?: string | null;
+  slug?: string | null;
+  name?: string | null;
+}): boolean {
+  if (pkg.category === "Resort Stay") return true;
+  return Boolean(
+    pkg.slug?.toLowerCase().includes("sonar-bangla") ||
+      pkg.name?.toLowerCase().includes("sonar bangla")
+  );
+}
+
 export interface AdminHotelPackage {
   id: string;
   name: string;

@@ -2,7 +2,11 @@ import { NextRequest, NextResponse } from "next/server";
 import { asc, desc, eq, and } from "drizzle-orm";
 import { db } from "@/db";
 import { tourPackages } from "@/db/schema";
-import { initialAdminPackages } from "@/lib/admin-data";
+import {
+  AdminTourPackage,
+  initialAdminPackages,
+  isSonarBanglaPackage,
+} from "@/lib/admin-data";
 
 export const dynamic = "force-dynamic";
 
@@ -48,26 +52,54 @@ export async function GET(req: NextRequest) {
         orderByClause = asc(tourPackages.createdAt);
     }
 
-    let query = db
+    const baseQuery = db
       .select()
       .from(tourPackages)
       .where(conditions.length > 0 ? and(...conditions) : undefined)
       .orderBy(orderByClause);
 
-    if (limitParam) {
-      const limitNum = parseInt(limitParam, 10);
-      if (!isNaN(limitNum) && limitNum > 0) {
-        query = query.limit(limitNum) as any;
+    const limitNum = limitParam ? parseInt(limitParam, 10) : NaN;
+    const packages =
+      !isNaN(limitNum) && limitNum > 0
+        ? await baseQuery.limit(limitNum)
+        : await baseQuery;
+
+    if (packages.length === 0) {
+      return NextResponse.json({
+        success: true,
+        packages: initialAdminPackages,
+      });
+    }
+
+    // If an unseeded server DB has normal packages but no Sonar Bangla packages yet,
+    // include the default Resort Stay packages so the Sonar Bangla section remains visible.
+    let resultPackages: ((typeof packages)[number] | AdminTourPackage)[] = packages;
+    if (!limitParam && (!category || category === "Resort Stay")) {
+      const allDbMeta = await db
+        .select({
+          category: tourPackages.category,
+          slug: tourPackages.slug,
+          name: tourPackages.name,
+        })
+        .from(tourPackages);
+
+      const hasAnySonarInDb = allDbMeta.some((p) => isSonarBanglaPackage(p));
+      if (!hasAnySonarInDb) {
+        const defaultSonarPackages = initialAdminPackages.filter((p) => {
+          if (!isSonarBanglaPackage(p)) return false;
+          if (status && status !== "all" && p.status !== status) return false;
+          if (featured === "true" && !p.featured) return false;
+          return true;
+        });
+        resultPackages = [...packages, ...defaultSonarPackages];
       }
     }
 
-    const packages = await query;
-
     return NextResponse.json({
       success: true,
-      packages: packages.length > 0 ? packages : initialAdminPackages,
+      packages: resultPackages,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Error fetching tour packages:", error);
     // Graceful fallback to static initial packages
     return NextResponse.json({

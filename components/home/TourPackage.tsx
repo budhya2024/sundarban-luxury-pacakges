@@ -11,6 +11,7 @@ import { BookingModal } from "@/components/tour/BookingModal";
 import { PackageCardImageSlider } from "@/components/tour/PackageCardImageSlider";
 import { FaBinoculars, FaVanShuttle, FaUtensils, FaUserDoctor } from "react-icons/fa6";
 import { useAdmin } from "@/context/AdminContext";
+import { isSonarBanglaPackage } from "@/lib/admin-data";
 
 // Import Swiper styles
 import "swiper/css";
@@ -25,15 +26,12 @@ export function PopularDestinations() {
   const { packages } = useAdmin();
 
   // Filter active normal tour packages (Sonar Bangla / Resort Stay packages appear in their dedicated section)
-  const displayPackages = packages.filter((p) => {
-    if (p.status === "Draft" || p.status === "Archived") return false;
-    if (p.category === "Resort Stay") return false;
-    if (p.category) return true;
-    return (
-      !p.slug?.toLowerCase().includes("sonar-bangla") &&
-      !p.name?.toLowerCase().includes("sonar bangla")
-    );
-  });
+  const displayPackages = packages.filter(
+    (p) =>
+      p.status !== "Draft" &&
+      p.status !== "Archived" &&
+      !isSonarBanglaPackage(p)
+  );
 
   const handleOpenBooking = (tourName: string, price?: number) => {
     setSelectedTour(tourName);

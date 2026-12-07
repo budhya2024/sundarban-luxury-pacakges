@@ -20,6 +20,7 @@ import { BookingModal } from "@/components/tour/BookingModal";
 import { PackageCardImageSlider } from "@/components/tour/PackageCardImageSlider";
 import { FaBinoculars, FaVanShuttle, FaUtensils, FaHotel } from "react-icons/fa6";
 import { useAdmin } from "@/context/AdminContext";
+import { initialAdminPackages, isSonarBanglaPackage } from "@/lib/admin-data";
 
 // Import Swiper styles
 import "swiper/css";
@@ -47,19 +48,16 @@ export function HotelSonarBanglaSection() {
   const [selectedPrice, setSelectedPrice] = useState(10500);
   const { packages, hotelPhotos } = useAdmin();
 
-  const displayPackages = useMemo(
-    () =>
-      packages.filter((p) => {
-        if (p.status === "Draft" || p.status === "Archived") return false;
-        if (p.category === "Resort Stay") return true;
-        if (p.category) return false;
-        return Boolean(
-          p.slug?.toLowerCase().includes("sonar-bangla") ||
-            p.name?.toLowerCase().includes("sonar bangla")
-        );
-      }),
-    [packages]
-  );
+  const displayPackages = useMemo(() => {
+    const hasAnySonarPackage = packages.some((p) => isSonarBanglaPackage(p));
+    const sourceList = hasAnySonarPackage ? packages : initialAdminPackages;
+    return sourceList.filter(
+      (p) =>
+        p.status !== "Draft" &&
+        p.status !== "Archived" &&
+        isSonarBanglaPackage(p)
+    );
+  }, [packages]);
 
   const resortImages = useMemo(() => {
     const urls = (hotelPhotos || [])

@@ -133,18 +133,7 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
       pathname !== "/admin/magic-login"
   );
 
-  const [packages, setPackages] = useState<AdminTourPackage[]>(() => {
-    if (typeof window !== "undefined") {
-      try {
-        const cached = localStorage.getItem("sb_admin_packages");
-        if (cached) {
-          const parsed = JSON.parse(cached);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-        }
-      } catch {}
-    }
-    return initialAdminPackages;
-  });
+  const [packages, setPackages] = useState<AdminTourPackage[]>(initialAdminPackages);
   // Strictly start empty for bookings, rooms, and inquiries so mock data never appears on the admin dashboard
   const [bookings, setBookings] = useState<AdminBooking[]>([]);
   const [rooms, setRooms] = useState<AdminHotelRoom[]>([]);
