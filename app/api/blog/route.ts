@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { eq, desc, and, ilike, or, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { blogPosts } from "@/db/schema";
+import { normalizeBlogTags } from "@/lib/blog-data";
 
 export const dynamic = "force-dynamic";
 
@@ -56,7 +57,7 @@ export async function GET(req: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      posts,
+      posts: posts.map((p) => ({ ...p, tags: normalizeBlogTags(p.tags) })),
       total,
       page,
       totalPages,

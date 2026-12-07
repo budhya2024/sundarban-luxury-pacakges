@@ -21,7 +21,10 @@ export async function GET(req: NextRequest) {
       .from(blogPosts)
       .orderBy(desc(blogPosts.createdAt));
 
-    return NextResponse.json({ success: true, posts });
+    return NextResponse.json({
+      success: true,
+      posts: posts.map((p) => ({ ...p, tags: normalizeBlogTags(p.tags) })),
+    });
   } catch (error: any) {
     console.error("Admin get blog posts error:", error);
     return NextResponse.json(

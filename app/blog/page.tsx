@@ -1,7 +1,7 @@
 import { db } from "@/db";
 import { blogPosts as blogPostsTable } from "@/db/schema";
 import { eq, desc } from "drizzle-orm";
-import { BlogPost } from "@/lib/blog-data";
+import { BlogPost, normalizeBlogTags } from "@/lib/blog-data";
 import { BlogListClient } from "@/components/blog/BlogListClient";
 
 export const dynamic = "force-dynamic";
@@ -56,7 +56,7 @@ export default async function BlogListPage() {
       readTime: p.readTime || "4 Min Read",
       author: p.author || "Arjun Chowdhury",
       authorImage: p.authorImage && !p.authorImage.includes("unsplash.com") ? p.authorImage : "",
-      tags: Array.isArray(p.tags) ? (p.tags as string[]) : [],
+      tags: normalizeBlogTags(p.tags),
       status: (p.status as "Published" | "Draft" | "Scheduled") || "Published",
       featured: p.featured ?? false,
       metaTitle: p.metaTitle ?? undefined,

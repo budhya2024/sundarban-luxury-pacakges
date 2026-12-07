@@ -36,7 +36,10 @@ export async function GET(
       return NextResponse.json({ error: "Post not found" }, { status: 404 });
     }
 
-    return NextResponse.json({ success: true, post: posts[0] });
+    return NextResponse.json({
+      success: true,
+      post: { ...posts[0], tags: normalizeBlogTags(posts[0].tags) },
+    });
   } catch (error: any) {
     console.error("Admin get single blog post error:", error);
     return NextResponse.json(
