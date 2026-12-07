@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 
 const announcements: string[] = [
-  "Special Offers: Up to 15% OFF On Sundarban Tour Packages & Hotel Sonar Bangla Booking!",
+  "Special Offers: Up to 20% OFF On Sundarban Tour Packages & Hotel Sonar Bangla Booking!",
   "Daily Luxury Safaris & AC Cruise Departures from Godkhali | Office Open: Mon - Sun (8:00 AM - 9:00 PM)",
   "Instant 24/7 Reservation & Tour Support: +91 7001403498 | 100% Customized Sundarban Itineraries",
 ];
