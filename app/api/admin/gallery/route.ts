@@ -42,11 +42,11 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const id = body.id || `gal-${Date.now()}`;
     const src = (body.src || "").trim();
-    const title = (body.title || "").trim();
+    const title = (body.title || "").trim() || "Sundarban Gallery Photo";
 
-    if (!src || !title) {
+    if (!src) {
       return NextResponse.json(
-        { error: "Image URL and title are required" },
+        { error: "Image URL is required" },
         { status: 400 }
       );
     }

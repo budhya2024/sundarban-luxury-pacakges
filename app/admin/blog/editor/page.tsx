@@ -5,7 +5,7 @@ import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { useAdmin } from "@/context/AdminContext";
-import { BlogPost } from "@/lib/blog-data";
+import { BlogPost, normalizeBlogTags } from "@/lib/blog-data";
 import { ImageUploadDropzone } from "@/components/admin/ImageUploadDropzone";
 import { AuthorAvatarUpload } from "@/components/admin/AuthorAvatarUpload";
 import {
@@ -45,8 +45,9 @@ import {
   CheckCircle2,
   XCircle,
   Plus,
-  Hash,
   User,
+  Check,
+  Trash2,
 } from "lucide-react";
 
 const DEFAULT_CATEGORIES = [
@@ -290,7 +291,10 @@ function WordPressBlogEditorContent() {
   const [content, setContent] = useState("");
   const [featuredImage, setFeaturedImage] = useState("");
   const [category, setCategory] = useState("Wildlife");
+  const [availableCategories, setAvailableCategories] = useState<string[]>(DEFAULT_CATEGORIES);
   const [customCategoryInput, setCustomCategoryInput] = useState("");
+  const [editingCategory, setEditingCategory] = useState<string | null>(null);
+  const [editingCategoryValue, setEditingCategoryValue] = useState("");
   const [status, setStatus] = useState<"Published" | "Draft" | "Scheduled">("Published");
   const [publishDate, setPublishDate] = useState(
     new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
@@ -329,6 +333,97 @@ function WordPressBlogEditorContent() {
 
   const contentTextareaRef = useRef<HTMLTextAreaElement>(null);
 
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      try {
+        const stored = localStorage.getItem("sb_blog_categories");
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            setAvailableCategories(parsed.filter((c): c is string => typeof c === "string" && Boolean(c.trim())));
+          }
+        }
+      } catch {
+        // Ignore storage read error
+      }
+    }, 0);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const persistCategories = (nextCategories: string[]) => {
+    setAvailableCategories(nextCategories);
+    try {
+      localStorage.setItem("sb_blog_categories", JSON.stringify(nextCategories));
+    } catch {
+      // Ignore storage write error
+    }
+  };
+
+  const handleAddCategory = () => {
+    const trimmed = customCategoryInput.trim();
+    if (!trimmed) return;
+    const existingMatch = availableCategories.find(
+      (c) => c.toLowerCase() === trimmed.toLowerCase()
+    );
+    if (existingMatch) {
+      setCategory(existingMatch);
+    } else {
+      persistCategories([...availableCategories, trimmed]);
+      setCategory(trimmed);
+      showToast(`Category "${trimmed}" added`, "success");
+    }
+    setCustomCategoryInput("");
+    setIsSaved(false);
+  };
+
+  const handleStartEditCategory = (cat: string) => {
+    setEditingCategory(cat);
+    setEditingCategoryValue(cat);
+  };
+
+  const handleSaveEditCategory = () => {
+    if (!editingCategory) return;
+    const trimmed = editingCategoryValue.trim();
+    if (!trimmed) {
+      setEditingCategory(null);
+      return;
+    }
+    const duplicate = availableCategories.find(
+      (c) => c !== editingCategory && c.toLowerCase() === trimmed.toLowerCase()
+    );
+    if (duplicate) {
+      showToast(`Category "${duplicate}" already exists.`, "info");
+      return;
+    }
+    const updated = availableCategories.map((c) => (c === editingCategory ? trimmed : c));
+    persistCategories(updated);
+    if (category === editingCategory) {
+      setCategory(trimmed);
+      setIsSaved(false);
+    }
+    setEditingCategory(null);
+    setEditingCategoryValue("");
+    showToast(`Category renamed to "${trimmed}"`, "success");
+  };
+
+  const handleDeleteCategory = (cat: string) => {
+    if (availableCategories.length <= 1) {
+      showToast("At least one category must remain.", "info");
+      return;
+    }
+    const updated = availableCategories.filter((c) => c !== cat);
+    persistCategories(updated);
+    if (category === cat) {
+      setCategory(updated[0]);
+      setIsSaved(false);
+    }
+    if (editingCategory === cat) {
+      setEditingCategory(null);
+      setEditingCategoryValue("");
+    }
+    showToast(`Category "${cat}" removed`, "danger");
+  };
+
   // Load existing post if editing from API, fallback to context
   useEffect(() => {
     if (!editSlug) {
@@ -351,11 +446,14 @@ function WordPressBlogEditorContent() {
           setExcerpt(p.excerpt || "");
           setContent(p.content || "");
           setFeaturedImage(p.image || "");
-          setCategory(p.category || "Wildlife");
+          const loadedCat = p.category || "Wildlife";
+          setCategory(loadedCat);
+          setAvailableCategories((prev) => (prev.includes(loadedCat) ? prev : [...prev, loadedCat]));
           setPublishDate(p.date || "Today");
           setSelectedAuthor(p.author || "Editorial Team");
           setAuthorImage(p.authorImage && !p.authorImage.includes("unsplash.com") ? p.authorImage : "");
-          setTags(Array.isArray(p.tags) ? p.tags : ["Sundarban"]);
+          const loadedTags = normalizeBlogTags(p.tags);
+          setTags(loadedTags.length > 0 ? loadedTags : ["Sundarban"]);
           setFocusKeyword(p.focusKeyword || "");
           setStatus(p.status || "Published");
           setIsFeatured(p.featured || false);
@@ -377,11 +475,14 @@ function WordPressBlogEditorContent() {
           setExcerpt(existing.excerpt);
           setContent(existing.content);
           setFeaturedImage(existing.image || "");
-          setCategory(existing.category || "Wildlife");
+          const loadedCat = existing.category || "Wildlife";
+          setCategory(loadedCat);
+          setAvailableCategories((prev) => (prev.includes(loadedCat) ? prev : [...prev, loadedCat]));
           setPublishDate(existing.date || "Today");
           setSelectedAuthor(existing.author || "Editorial Team");
           setAuthorImage(existing.authorImage && !existing.authorImage.includes("unsplash.com") ? existing.authorImage : "");
-          setTags(existing.tags || ["Sundarban"]);
+          const loadedTags = normalizeBlogTags(existing.tags);
+          setTags(loadedTags.length > 0 ? loadedTags : ["Sundarban"]);
           setFocusKeyword(existing.focusKeyword || "");
           setStatus(existing.status || "Published");
           setIsFeatured(existing.featured || false);
@@ -406,11 +507,14 @@ function WordPressBlogEditorContent() {
           setExcerpt(existing.excerpt);
           setContent(existing.content);
           setFeaturedImage(existing.image || "");
-          setCategory(existing.category || "Wildlife");
+          const loadedCat = existing.category || "Wildlife";
+          setCategory(loadedCat);
+          setAvailableCategories((prev) => (prev.includes(loadedCat) ? prev : [...prev, loadedCat]));
           setPublishDate(existing.date || "Today");
           setSelectedAuthor(existing.author || "Editorial Team");
           setAuthorImage(existing.authorImage && !existing.authorImage.includes("unsplash.com") ? existing.authorImage : "");
-          setTags(existing.tags || ["Sundarban"]);
+          const loadedTags = normalizeBlogTags(existing.tags);
+          setTags(loadedTags.length > 0 ? loadedTags : ["Sundarban"]);
           setFocusKeyword(existing.focusKeyword || "");
           setStatus(existing.status || "Published");
           setIsFeatured(existing.featured || false);
@@ -473,10 +577,11 @@ function WordPressBlogEditorContent() {
     }
   };
 
-  // Add tag
+  // Add tag (supports comma-separated lists & pasted #hashtags)
   const handleAddTag = () => {
-    if (tagInput.trim() && !tags.includes(tagInput.trim())) {
-      setTags([...tags, tagInput.trim()]);
+    const parsedNew = normalizeBlogTags(tagInput);
+    if (parsedNew.length > 0) {
+      setTags((prev) => normalizeBlogTags([...prev, ...parsedNew]));
       setTagInput("");
       setIsSaved(false);
     }
@@ -792,6 +897,9 @@ function WordPressBlogEditorContent() {
 
     const finalSlug = slug.trim() || title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)+/g, "");
 
+    const normalizedTags = normalizeBlogTags(
+      tagInput.trim() ? [...tags, tagInput] : tags
+    );
     const postData: BlogPost = {
       slug: finalSlug,
       title: title.trim(),
@@ -803,7 +911,7 @@ function WordPressBlogEditorContent() {
       readTime: calculatedReadTime,
       author: selectedAuthor,
       authorImage: authorImage,
-      tags: tags.length > 0 ? tags : ["Sundarban", "Wildlife"],
+      tags: normalizedTags.length > 0 ? normalizedTags : ["Sundarban", "Wildlife"],
       focusKeyword: focusKeyword.trim() || undefined,
       status: postStatus,
       featured: isFeatured,
@@ -1072,10 +1180,13 @@ function WordPressBlogEditorContent() {
                 {/* Tags Footer */}
                 {tags.length > 0 && (
                   <div className="pt-6 border-t border-slate-100 flex flex-wrap items-center gap-1.5">
-                    <Tag className="w-3.5 h-3.5 text-slate-400 mr-1" />
                     {tags.map((t) => (
-                      <span key={t} className="px-2.5 py-1 bg-slate-100 text-slate-700 text-xs font-medium rounded-full">
-                        #{t}
+                      <span
+                        key={t}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 bg-slate-100 text-slate-700 text-xs font-medium rounded-full"
+                      >
+                        <Tag className="w-3 h-3 text-slate-500 shrink-0" />
+                        <span>{t}</span>
                       </span>
                     ))}
                   </div>
@@ -1358,13 +1469,13 @@ function WordPressBlogEditorContent() {
                       </div>
                       <div>
                         <h3 className="text-sm font-bold text-slate-900 tracking-tight flex items-center gap-2">
-                          <span>Focus Keyword, Tags &amp; SEO Engine</span>
+                          <span>Focus Keyword &amp; SEO Engine</span>
                           <span className="text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200">
                             Search Ranked
                           </span>
                         </h3>
                         <p className="text-xs text-slate-500">
-                          Optimize primary search keywords, taxonomy tags, and Google snippet preview
+                          Optimize primary search keywords and Google snippet preview
                         </p>
                       </div>
                     </div>
@@ -1470,103 +1581,7 @@ function WordPressBlogEditorContent() {
                       )}
                     </div>
 
-                    {/* SECTION 2: ARTICLE TAGS & TOPICS */}
-                    <div className="space-y-3 pb-6 border-b border-slate-100">
-                      <div className="flex items-center justify-between">
-                        <label className="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
-                          <Tag className="w-3.5 h-3.5 text-cyan-600" />
-                          <span>Article Taxonomy Tags</span>
-                          <span className="text-[11px] font-normal text-slate-400 capitalize">
-                            ({tags.length} selected)
-                          </span>
-                        </label>
-                      </div>
-
-                      {/* Tag Input */}
-                      <div className="flex gap-2">
-                        <div className="relative flex-1">
-                          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-                            <Hash className="w-3.5 h-3.5" />
-                          </div>
-                          <input
-                            type="text"
-                            placeholder="Type a custom tag and hit Enter or click Add..."
-                            value={tagInput}
-                            onChange={(e) => setTagInput(e.target.value)}
-                            onKeyDown={(e) => {
-                              if (e.key === "Enter") {
-                                e.preventDefault();
-                                handleAddTag();
-                              }
-                            }}
-                            className="w-full pl-9 pr-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-blue-600 bg-white"
-                          />
-                        </div>
-                        <button
-                          type="button"
-                          onClick={handleAddTag}
-                          className="px-4 py-2 bg-slate-900 hover:bg-black text-white text-xs font-bold rounded-lg transition-colors cursor-pointer flex items-center gap-1"
-                        >
-                          <Plus className="w-3.5 h-3.5" />
-                          <span>Add Tag</span>
-                        </button>
-                      </div>
-
-                      {/* Active Tags Badge Cloud */}
-                      {tags.length > 0 && (
-                        <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                          {tags.map((t) => (
-                            <span
-                              key={t}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 font-semibold text-xs border border-blue-200 transition-all hover:bg-blue-100/70"
-                            >
-                              <span>#{t}</span>
-                              <button
-                                type="button"
-                                onClick={() => handleRemoveTag(t)}
-                                className="text-blue-500 hover:text-rose-600 ml-0.5 p-0.5"
-                                title={`Remove ${t}`}
-                              >
-                                <X className="w-3 h-3" />
-                              </button>
-                            </span>
-                          ))}
-                        </div>
-                      )}
-
-                      {/* 1-Click Popular Tag Suggestions */}
-                      <div className="pt-2">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">
-                          Click to Add Suggested Sundarban Tags:
-                        </span>
-                        <div className="flex flex-wrap gap-1.5">
-                          {POPULAR_SUNDARBAN_TAGS.map((sug) => {
-                            const isAdded = tags.includes(sug);
-                            return (
-                              <button
-                                key={sug}
-                                type="button"
-                                disabled={isAdded}
-                                onClick={() => {
-                                  if (!isAdded) {
-                                    setTags([...tags, sug]);
-                                    setIsSaved(false);
-                                  }
-                                }}
-                                className={`text-[11px] font-medium px-2 py-1 rounded-md border transition-all cursor-pointer ${isAdded
-                                  ? "bg-slate-100 text-slate-400 border-slate-200 cursor-default"
-                                  : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-white hover:border-blue-400 hover:text-blue-600"
-                                  }`}
-                              >
-                                {isAdded ? `✓ ${sug}` : `+ ${sug}`}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* SECTION 3: GOOGLE SERP PREVIEW & META FIELDS */}
+                    {/* SECTION 2: GOOGLE SERP PREVIEW & META FIELDS */}
                     <div className="space-y-4">
                       <div className="flex items-center justify-between">
                         <label className="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
@@ -1839,99 +1854,143 @@ function WordPressBlogEditorContent() {
 
             {/* Category */}
             <div className="bg-white border border-slate-200 rounded-lg p-3.5 space-y-2.5 shadow-2xs">
-              <div className="flex items-center gap-1.5 text-slate-700 font-bold">
-                <Layers className="w-3.5 h-3.5 text-indigo-600" />
-                <span className="text-[10px] uppercase tracking-wider text-slate-500">Primary Category</span>
+              <div className="flex items-center justify-between text-slate-700 font-bold">
+                <div className="flex items-center gap-1.5">
+                  <Layers className="w-3.5 h-3.5 text-indigo-600" />
+                  <span className="text-[10px] uppercase tracking-wider text-slate-500">Primary Category</span>
+                </div>
+                <span className="text-[10px] font-semibold text-slate-400">
+                  {availableCategories.length}
+                </span>
               </div>
-              <div className="space-y-1 max-h-36 overflow-y-auto pr-1">
-                {Array.from(new Set([...DEFAULT_CATEGORIES, category])).map((cat) => (
-                  <label
-                    key={cat}
-                    className="flex items-center gap-2 px-2 py-1.5 rounded-md hover:bg-slate-50 cursor-pointer transition-colors"
-                  >
-                    <input
-                      type="radio"
-                      name="category"
-                      checked={category === cat}
-                      onChange={() => {
-                        setCategory(cat);
-                        setIsSaved(false);
-                      }}
-                      className="text-blue-600 focus:ring-blue-500"
-                    />
-                    <span className="font-medium text-slate-700 text-xs">{cat}</span>
-                  </label>
-                ))}
+              <div className="space-y-1 max-h-44 overflow-y-auto pr-1">
+                {Array.from(new Set([...availableCategories, category])).map((cat) =>
+                  editingCategory === cat ? (
+                    <div
+                      key={cat}
+                      className="flex items-center gap-1 px-1.5 py-1 rounded-md bg-blue-50/70 border border-blue-200"
+                    >
+                      <input
+                        type="text"
+                        value={editingCategoryValue}
+                        onChange={(e) => setEditingCategoryValue(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") {
+                            e.preventDefault();
+                            handleSaveEditCategory();
+                          } else if (e.key === "Escape") {
+                            setEditingCategory(null);
+                          }
+                        }}
+                        autoFocus
+                        className="flex-1 min-w-0 px-2 py-0.5 text-xs border border-blue-300 rounded bg-white text-slate-900 focus:outline-none focus:border-blue-600"
+                      />
+                      <button
+                        type="button"
+                        onClick={handleSaveEditCategory}
+                        title="Save category"
+                        className="p-1 text-emerald-600 hover:bg-emerald-100 rounded transition-colors cursor-pointer shrink-0"
+                      >
+                        <Check className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setEditingCategory(null)}
+                        title="Cancel"
+                        className="p-1 text-slate-400 hover:text-slate-700 hover:bg-slate-200 rounded transition-colors cursor-pointer shrink-0"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  ) : (
+                    <div
+                      key={cat}
+                      className="group flex items-center justify-between gap-1.5 px-2 py-1.5 rounded-md hover:bg-slate-50 transition-colors"
+                    >
+                      <label className="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
+                        <input
+                          type="radio"
+                          name="category"
+                          checked={category === cat}
+                          onChange={() => {
+                            setCategory(cat);
+                            setIsSaved(false);
+                          }}
+                          className="text-blue-600 focus:ring-blue-500 shrink-0"
+                        />
+                        <span className="font-medium text-slate-700 text-xs truncate">{cat}</span>
+                      </label>
+                      <div className="flex items-center gap-0.5 shrink-0 opacity-85 sm:opacity-0 sm:group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
+                        <button
+                          type="button"
+                          onClick={() => handleStartEditCategory(cat)}
+                          title={`Edit ${cat}`}
+                          className="p-1 text-slate-400 hover:text-blue-600 rounded hover:bg-blue-50 transition-colors cursor-pointer"
+                        >
+                          <Edit3 className="w-3 h-3" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteCategory(cat)}
+                          title={`Delete ${cat}`}
+                          className="p-1 text-slate-400 hover:text-rose-600 rounded hover:bg-rose-50 transition-colors cursor-pointer"
+                        >
+                          <Trash2 className="w-3 h-3" />
+                        </button>
+                      </div>
+                    </div>
+                  )
+                )}
               </div>
 
               {/* Add Custom Category */}
               <div className="flex gap-1.5 pt-1 border-t border-slate-100">
                 <input
                   type="text"
-                  placeholder="Add custom..."
+                  placeholder="Add category..."
                   value={customCategoryInput}
                   onChange={(e) => setCustomCategoryInput(e.target.value)}
                   onKeyDown={(e) => {
                     if (e.key === "Enter") {
                       e.preventDefault();
-                      if (customCategoryInput.trim()) {
-                        setCategory(customCategoryInput.trim());
-                        setCustomCategoryInput("");
-                        setIsSaved(false);
-                      }
+                      handleAddCategory();
                     }
                   }}
                   className="flex-1 px-2 py-1 text-xs border border-slate-200 rounded-md focus:outline-none focus:border-blue-600"
                 />
                 <button
                   type="button"
-                  onClick={() => {
-                    if (customCategoryInput.trim()) {
-                      setCategory(customCategoryInput.trim());
-                      setCustomCategoryInput("");
-                      setIsSaved(false);
-                    }
-                  }}
-                  className="px-2 py-1 bg-slate-800 text-white font-semibold rounded-md hover:bg-slate-900 text-xs transition-colors"
+                  onClick={handleAddCategory}
+                  className="px-2.5 py-1 bg-slate-800 text-white font-semibold rounded-md hover:bg-slate-900 text-xs transition-colors cursor-pointer"
                 >
                   Add
                 </button>
               </div>
             </div>
 
-            {/* Focus Keyword & Tags (Sidebar Quick Access) */}
+            {/* Article Taxonomy Tags */}
             <div className="bg-white border border-slate-200 rounded-lg p-3.5 space-y-3 shadow-2xs">
               <div className="flex items-center justify-between text-slate-700 font-bold">
                 <div className="flex items-center gap-1.5">
-                  <KeyRound className="w-3.5 h-3.5 text-blue-600" />
-                  <span className="text-[10px] uppercase tracking-wider text-slate-500">Focus Keyword</span>
-                </div>
-                {trimmedKeyword && (
-                  <span className="text-[10px] font-mono font-bold text-blue-600">
-                    {keywordMatches}x ({keywordDensity}%)
-                  </span>
-                )}
-              </div>
-              <input
-                type="text"
-                placeholder="Target focus keyword..."
-                value={focusKeyword}
-                onChange={(e) => {
-                  setFocusKeyword(e.target.value);
-                  setIsSaved(false);
-                }}
-                className="w-full px-2.5 py-1.5 border border-slate-300 rounded-md text-xs focus:outline-none focus:border-blue-600 font-medium"
-              />
-
-              <div className="pt-2 border-t border-slate-100 space-y-2">
-                <div className="flex items-center gap-1.5 text-slate-700 font-bold">
                   <Tag className="w-3.5 h-3.5 text-cyan-600" />
-                  <span className="text-[10px] uppercase tracking-wider text-slate-500">Taxonomy Tags ({tags.length})</span>
+                  <span className="text-[10px] uppercase tracking-wider text-slate-500">
+                    Article Taxonomy Tags
+                  </span>
                 </div>
-                <div className="flex gap-1.5">
+                <span className="text-[10px] font-semibold text-slate-400">
+                  {tags.length} selected
+                </span>
+              </div>
+
+              {/* Tag Input */}
+              <div className="flex gap-1.5">
+                <div className="relative flex-1 min-w-0">
+                  <div className="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400">
+                    <Tag className="w-3 h-3" />
+                  </div>
                   <input
                     type="text"
-                    placeholder="Add tag..."
+                    placeholder="Add tag &amp; press Enter..."
                     value={tagInput}
                     onChange={(e) => setTagInput(e.target.value)}
                     onKeyDown={(e) => {
@@ -1940,101 +1999,70 @@ function WordPressBlogEditorContent() {
                         handleAddTag();
                       }
                     }}
-                    className="flex-1 px-2.5 py-1.5 border border-slate-300 rounded-md text-xs focus:outline-none focus:border-blue-600"
+                    className="w-full pl-7 pr-2.5 py-1.5 text-xs border border-slate-300 rounded-md focus:outline-none focus:border-blue-600 bg-white"
                   />
-                  <button
-                    type="button"
-                    onClick={handleAddTag}
-                    className="px-2.5 py-1.5 bg-slate-800 text-white font-bold rounded-md hover:bg-slate-900 text-xs transition-colors"
-                  >
-                    Add
-                  </button>
                 </div>
+                <button
+                  type="button"
+                  onClick={handleAddTag}
+                  className="px-2.5 py-1.5 bg-slate-900 hover:bg-black text-white text-xs font-bold rounded-md transition-colors cursor-pointer flex items-center gap-1 shrink-0"
+                >
+                  <Plus className="w-3 h-3" />
+                  <span>Add</span>
+                </button>
+              </div>
 
-                <div className="flex flex-wrap gap-1.5 pt-1 max-h-32 overflow-y-auto">
+              {/* Active Tags Badge Cloud */}
+              {tags.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5 pt-0.5 max-h-36 overflow-y-auto">
                   {tags.map((t) => (
                     <span
                       key={t}
-                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 font-medium text-[11px] border border-blue-200"
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 font-semibold text-[11px] border border-blue-200 transition-all hover:bg-blue-100/70"
                     >
-                      <span>#{t}</span>
+                      <Tag className="w-2.5 h-2.5 text-blue-500 shrink-0" />
+                      <span>{t}</span>
                       <button
                         type="button"
                         onClick={() => handleRemoveTag(t)}
-                        className="hover:text-rose-600 ml-0.5"
+                        className="text-blue-500 hover:text-rose-600 ml-0.5 cursor-pointer"
+                        title={`Remove ${t}`}
                       >
                         <X className="w-3 h-3" />
                       </button>
                     </span>
                   ))}
                 </div>
-              </div>
-            </div>
+              )}
 
-            {/* Search Engine Optimization (SEO) & Google Preview */}
-            <div className="bg-white border border-slate-200 rounded-lg p-3.5 space-y-3 shadow-2xs">
-              <div className="flex items-center gap-1.5 text-slate-700 font-bold">
-                <Globe className="w-3.5 h-3.5 text-blue-600" />
-                <span className="text-[10px] uppercase tracking-wider text-slate-500">Google Search Preview</span>
-              </div>
-
-              {/* Google Preview Snippet */}
-              <div className="bg-slate-50 border border-slate-200 rounded-md p-2.5 space-y-1">
-                <div className="flex items-center gap-1 text-[10px] text-slate-500 truncate">
-                  <span className="text-slate-400">sundarbanpackages.com &gt; blog &gt;</span>
-                  <span className="font-mono text-slate-600">{slug || "url-slug"}</span>
-                </div>
-                <h4 className="text-xs font-semibold text-blue-700 hover:underline line-clamp-1">
-                  {metaTitle || title || "Article Headline"}
-                </h4>
-                <p className="text-[11px] text-slate-600 line-clamp-2 leading-relaxed">
-                  {metaDescription || excerpt || "Write an engaging excerpt or SEO description to help your article rank on search engines."}
-                </p>
-              </div>
-
-              {/* SEO Meta Title */}
-              <div className="space-y-1">
-                <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
-                  SEO Meta Title
-                </label>
-                <input
-                  type="text"
-                  value={metaTitle}
-                  onChange={(e) => {
-                    setMetaTitle(e.target.value);
-                    setIsSaved(false);
-                  }}
-                  placeholder="Defaults to Post Title"
-                  className="w-full px-2.5 py-1.5 border border-slate-300 rounded-md focus:outline-none focus:border-blue-600 text-xs"
-                />
-                <div className="flex items-center justify-between text-[10px]">
-                  <span className="text-slate-400">Recommended: 50–60 chars</span>
-                  <span className={`font-bold ${metaTitle.length > 60 ? "text-rose-500" : metaTitle.length >= 50 ? "text-emerald-600" : "text-slate-400"}`}>
-                    {metaTitle.length}/60
-                  </span>
-                </div>
-              </div>
-
-              {/* SEO Meta Description */}
-              <div className="space-y-1">
-                <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
-                  SEO Meta Description
-                </label>
-                <textarea
-                  rows={3}
-                  value={metaDescription}
-                  onChange={(e) => {
-                    setMetaDescription(e.target.value);
-                    setIsSaved(false);
-                  }}
-                  placeholder="Defaults to Excerpt summary"
-                  className="w-full px-2.5 py-1.5 border border-slate-300 rounded-md focus:outline-none focus:border-blue-600 text-xs leading-relaxed"
-                />
-                <div className="flex items-center justify-between text-[10px]">
-                  <span className="text-slate-400">Recommended: 140–160 chars</span>
-                  <span className={`font-bold ${metaDescription.length > 160 ? "text-rose-500" : metaDescription.length >= 140 ? "text-emerald-600" : "text-slate-400"}`}>
-                    {metaDescription.length}/160
-                  </span>
+              {/* 1-Click Popular Tag Suggestions */}
+              <div className="pt-2 border-t border-slate-100">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5">
+                  Suggested Sundarban Tags:
+                </span>
+                <div className="flex flex-wrap gap-1">
+                  {POPULAR_SUNDARBAN_TAGS.map((sug) => {
+                    const isAdded = tags.includes(sug);
+                    return (
+                      <button
+                        key={sug}
+                        type="button"
+                        disabled={isAdded}
+                        onClick={() => {
+                          if (!isAdded) {
+                            setTags([...tags, sug]);
+                            setIsSaved(false);
+                          }
+                        }}
+                        className={`text-[10px] font-medium px-2 py-0.5 rounded border transition-all cursor-pointer ${isAdded
+                          ? "bg-slate-100 text-slate-400 border-slate-200 cursor-default"
+                          : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-white hover:border-blue-400 hover:text-blue-600"
+                          }`}
+                      >
+                        {isAdded ? `✓ ${sug}` : `+ ${sug}`}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             </div>

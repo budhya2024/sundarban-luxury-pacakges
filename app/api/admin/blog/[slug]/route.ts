@@ -3,7 +3,7 @@ import { revalidatePath } from "next/cache";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { blogPosts } from "@/db/schema";
-import { blogPosts as defaultBlogPosts } from "@/lib/blog-data";
+import { blogPosts as defaultBlogPosts, normalizeBlogTags } from "@/lib/blog-data";
 import { verifyAdminRequest } from "@/lib/auth";
 import { deleteFromStorage } from "@/lib/s3";
 
@@ -84,7 +84,9 @@ export async function PUT(
           readTime: body.readTime || fallback?.readTime || "4 Min Read",
           author: body.author || fallback?.author || "Arjun Chowdhury",
           authorImage: body.authorImage && !body.authorImage.includes("unsplash.com") ? body.authorImage : "",
-          tags: Array.isArray(body.tags) ? body.tags : fallback?.tags || ["Sundarban"],
+          tags: normalizeBlogTags(
+            body.tags !== undefined ? body.tags : fallback?.tags || ["Sundarban"]
+          ),
           focusKeyword: body.focusKeyword !== undefined ? body.focusKeyword : null,
           status: body.status || "Published",
           featured: body.featured !== undefined ? Boolean(body.featured) : false,
@@ -120,7 +122,7 @@ export async function PUT(
           author: body.author !== undefined ? body.author : current.author,
           authorImage:
             body.authorImage !== undefined ? body.authorImage : current.authorImage,
-          tags: Array.isArray(body.tags) ? body.tags : current.tags,
+          tags: body.tags !== undefined ? normalizeBlogTags(body.tags) : current.tags,
           focusKeyword:
             body.focusKeyword !== undefined ? body.focusKeyword : current.focusKeyword,
           status: body.status !== undefined ? body.status : current.status,

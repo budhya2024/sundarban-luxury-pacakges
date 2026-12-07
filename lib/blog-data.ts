@@ -18,6 +18,40 @@ export interface BlogPost {
   views?: number;
 }
 
+/**
+ * Splits comma/newline-separated or multi-hashtag strings into clean individual tags
+ * without leading '#' characters, preserving insertion order without duplicates.
+ */
+export function normalizeBlogTags(rawTags: unknown): string[] {
+  const items = Array.isArray(rawTags)
+    ? rawTags
+    : typeof rawTags === "string"
+      ? [rawTags]
+      : [];
+
+  const result: string[] = [];
+  const seen = new Set<string>();
+
+  for (const item of items) {
+    if (typeof item !== "string") continue;
+    const commaParts = item.split(/[,\n]+/);
+    for (const part of commaParts) {
+      const hashtagParts = part.includes("#")
+        ? part.split(/(?=#)/)
+        : [part];
+      for (const raw of hashtagParts) {
+        const cleaned = raw.replace(/^#+/, "").trim();
+        if (cleaned && !seen.has(cleaned.toLowerCase())) {
+          seen.add(cleaned.toLowerCase());
+          result.push(cleaned);
+        }
+      }
+    }
+  }
+
+  return result;
+}
+
 export const blogPosts: BlogPost[] = [
   {
     slug: "royal-bengal-tiger-sundarban",

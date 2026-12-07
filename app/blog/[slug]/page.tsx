@@ -14,8 +14,9 @@ import {
   FaFacebookF,
   FaTwitter,
   FaLinkedinIn,
+  FaWhatsapp,
 } from "react-icons/fa6";
-import { getBlogPost, getRelatedPosts, blogPosts } from "@/lib/blog-data";
+import { getBlogPost, getRelatedPosts, blogPosts, normalizeBlogTags } from "@/lib/blog-data";
 import { NewsletterSubscriptionForm } from "@/components/blog/NewsletterSubscriptionForm";
 
 import { db } from "@/db";
@@ -166,9 +167,10 @@ export default async function BlogDetailPage({
     count,
   }));
 
-  // Popular tags list
-  const popularTags = Array.from(
-    new Set(sourcePosts.flatMap((item) => item.tags || []))
+  // Popular tags list (normalized so comma-separated or #prefixed tags display individually)
+  const postTags = normalizeBlogTags(post.tags);
+  const popularTags = normalizeBlogTags(
+    sourcePosts.flatMap((item) => item.tags || [])
   );
 
   const normalizedRaw = (post.content || "")
@@ -396,7 +398,7 @@ export default async function BlogDetailPage({
               </div>
 
               <div className="flex flex-wrap gap-1.5">
-                {(post.tags || []).map((tag: string) => (
+                {postTags.map((tag: string) => (
                   <span
                     key={tag}
                     className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#064e3b] bg-amber-50/80 px-3 py-1 rounded-full border border-amber-100/50"
@@ -428,40 +430,7 @@ export default async function BlogDetailPage({
 
             <div className="prose prose-slate max-w-none">{contentBlocks}</div>
 
-            <div className="flex flex-wrap items-center justify-between gap-4 mt-6 md:mt-10 pt-6 border-t border-slate-100 bg-slate-50/80 p-4 sm:p-5">
-              <span className="text-[#0e2a47] font-bold text-sm flex items-center gap-2">
-                <FaShareNodes className="w-4 h-4 text-[#064e3b]" /> Share this article:
-              </span>
-              <div className="flex items-center gap-2">
-                <a
-                  href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://sundarbanluxury.com/blog/${post.slug}`)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-primary hover:text-white hover:border-[#064e3b] transition-colors"
-                  aria-label="Share on Facebook"
-                >
-                  <FaFacebookF className="w-3.5 h-3.5" />
-                </a>
-                <a
-                  href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(`https://sundarbanluxury.com/blog/${post.slug}`)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-primary hover:text-white hover:border-[#064e3b] transition-colors"
-                  aria-label="Share on Twitter"
-                >
-                  <FaTwitter className="w-3.5 h-3.5" />
-                </a>
-                <a
-                  href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(`https://sundarbanluxury.com/blog/${post.slug}`)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-primary hover:text-white hover:border-[#064e3b] transition-colors"
-                  aria-label="Share on LinkedIn"
-                >
-                  <FaLinkedinIn className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            </div>
+
 
             <div className="border-t border-slate-100 my-10" />
 
@@ -555,9 +524,10 @@ export default async function BlogDetailPage({
                   <Link
                     key={tag}
                     href="/blog"
-                    className="text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-primary hover:text-white px-3.5 py-1.5 rounded-full transition-all duration-200 shadow-2xs"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-primary hover:text-white px-3.5 py-1.5 rounded-full transition-all duration-200 shadow-2xs group"
                   >
-                    #{tag}
+                    <FaTag className="w-2.5 h-2.5 text-[#d97706] group-hover:text-white transition-colors shrink-0" />
+                    <span>{tag}</span>
                   </Link>
                 ))}
               </div>
@@ -600,6 +570,15 @@ export default async function BlogDetailPage({
                 >
                   <FaLinkedinIn className="w-4 h-4" />
                 </a>
+                <a
+                  href={`https://wa.me/?text=${encodeURIComponent(`${post.title} - https://sundarbanluxurypackage.com/blog/${post.slug}`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-10 h-10 rounded-full bg-primary hover:bg-secondary text-white flex items-center justify-center transition-all duration-300"
+                  aria-label="Share on WhatsApp"
+                >
+                  <FaWhatsapp className="w-4 h-4" />
+                </a>
               </div>
             </div>
 
@@ -620,78 +599,80 @@ export default async function BlogDetailPage({
       </div>
 
       {/* Related Articles Section - Rich Blog List Card Design */}
-      <section className="bg-primary/5 py-8 md:py-16 border-t border-border">
-        <div className="container">
-          <div className="mb-8 md:mb-10">
-            <span className="text-secondary font-bold text-xs uppercase tracking-wider block mb-1">
-              Explore More Stories
-            </span>
-            <h2 className="text-foreground text-2xl sm:text-3xl font-extrabold tracking-tight">
-              Related Articles
-            </h2>
-          </div>
+      {related.length > 0 && (
+        <section className="bg-primary/5 py-8 md:py-16 border-t border-border">
+          <div className="container">
+            <div className="mb-8 md:mb-10">
+              <span className="text-secondary font-bold text-xs uppercase tracking-wider block mb-1">
+                Explore More Stories
+              </span>
+              <h2 className="text-foreground text-2xl sm:text-3xl font-extrabold tracking-tight">
+                Related Articles
+              </h2>
+            </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-            {related.map((article) => (
-              <article
-                key={article.slug}
-                className="group flex flex-col bg-white rounded-xl overflow-hidden border border-slate-200/80 shadow-xs hover:shadow-lg transition-all duration-300"
-              >
-                {/* Image with Category Badge */}
-                <div className="relative w-full h-52 sm:h-56 overflow-hidden bg-slate-100">
-                  <Image
-                    src={article.image}
-                    alt={article.title}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <span className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm text-primary text-[11px] font-bold px-3 py-1 rounded-md uppercase tracking-wider shadow-sm border border-slate-100">
-                    {article.category}
-                  </span>
-                </div>
-
-                {/* Card Content Body */}
-                <div className="p-6 flex flex-col flex-1">
-                  {/* Meta */}
-                  <div className="flex items-center gap-2 text-xs text-slate-500 font-medium mb-3">
-                    <span>{article.date}</span>
-                    <span className="w-[1px] h-3 bg-slate-300 inline-block" />
-                    <span className="flex items-center gap-1.5 text-slate-600">
-                      <FaRegClock className="w-3.5 h-3.5 text-secondary" />
-                      {article.readTime}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+              {related.map((article) => (
+                <article
+                  key={article.slug}
+                  className="group flex flex-col bg-white rounded-xl overflow-hidden border border-slate-200/80 shadow-xs hover:shadow-lg transition-all duration-300"
+                >
+                  {/* Image with Category Badge */}
+                  <div className="relative w-full h-52 sm:h-56 overflow-hidden bg-slate-100">
+                    <Image
+                      src={article.image}
+                      alt={article.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    <span className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm text-primary text-[11px] font-bold px-3 py-1 rounded-md uppercase tracking-wider shadow-sm border border-slate-100">
+                      {article.category}
                     </span>
                   </div>
 
-                  {/* Title */}
-                  <h3 className="text-foreground font-bold text-base sm:text-lg leading-snug mb-3 group-hover:text-primary transition-colors duration-300 line-clamp-2">
-                    <Link href={`/blog/${article.slug}`} className="hover:underline">
-                      {article.title}
-                    </Link>
-                  </h3>
+                  {/* Card Content Body */}
+                  <div className="p-6 flex flex-col flex-1">
+                    {/* Meta */}
+                    <div className="flex items-center gap-2 text-xs text-slate-500 font-medium mb-3">
+                      <span>{article.date}</span>
+                      <span className="w-[1px] h-3 bg-slate-300 inline-block" />
+                      <span className="flex items-center gap-1.5 text-slate-600">
+                        <FaRegClock className="w-3.5 h-3.5 text-secondary" />
+                        {article.readTime}
+                      </span>
+                    </div>
 
-                  {/* Excerpt */}
-                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed line-clamp-2 mb-6">
-                    {article.excerpt}
-                  </p>
+                    {/* Title */}
+                    <h3 className="text-foreground font-bold text-base sm:text-lg leading-snug mb-3 group-hover:text-primary transition-colors duration-300 line-clamp-2">
+                      <Link href={`/blog/${article.slug}`} className="hover:underline">
+                        {article.title}
+                      </Link>
+                    </h3>
 
-                  {/* Read More button */}
-                  <div className="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between">
-                    <Link
-                      href={`/blog/${article.slug}`}
-                      className="inline-flex items-center gap-2 text-sm font-bold text-primary group-hover:text-secondary transition-all duration-300"
-                    >
-                      <span>Read Full Story</span>
-                      <FaArrowRight className="w-3.5 h-3.5 text-primary group-hover:text-secondary group-hover:translate-x-1 transition-all duration-300" />
-                    </Link>
+                    {/* Excerpt */}
+                    <p className="text-slate-600 text-xs sm:text-sm leading-relaxed line-clamp-2 mb-6">
+                      {article.excerpt}
+                    </p>
+
+                    {/* Read More button */}
+                    <div className="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between">
+                      <Link
+                        href={`/blog/${article.slug}`}
+                        className="inline-flex items-center gap-2 text-sm font-bold text-primary group-hover:text-secondary transition-all duration-300"
+                      >
+                        <span>Read Full Story</span>
+                        <FaArrowRight className="w-3.5 h-3.5 text-primary group-hover:text-secondary group-hover:translate-x-1 transition-all duration-300" />
+                      </Link>
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
     </main>
   );
 }

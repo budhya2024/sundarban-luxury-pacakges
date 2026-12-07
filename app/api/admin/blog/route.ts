@@ -3,6 +3,7 @@ import { revalidatePath } from "next/cache";
 import { desc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { blogPosts } from "@/db/schema";
+import { normalizeBlogTags } from "@/lib/blog-data";
 import { verifyAdminRequest } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
@@ -116,7 +117,7 @@ export async function POST(req: NextRequest) {
         readTime: readTime || "4 Min Read",
         author: author || "Arjun Chowdhury",
         authorImage: authorImage && !authorImage.includes("unsplash.com") ? authorImage : "",
-        tags: Array.isArray(tags) ? tags : [],
+        tags: normalizeBlogTags(tags),
         focusKeyword: focusKeyword || null,
         status: status || "Published",
         featured: Boolean(featured),
