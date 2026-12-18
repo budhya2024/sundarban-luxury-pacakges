@@ -287,8 +287,8 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
 
   // Synchronize live public/shared data from Neon database backend APIs
   useEffect(() => {
-    // 1. Live Blog Posts (public fallback on public routes only)
-    fetch("/api/blog")
+    // 1. Live Blog Posts (fetch all published posts for search, blog widgets, and guides)
+    fetch("/api/blog?limit=100")
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (data?.success && Array.isArray(data.posts)) {

@@ -8,7 +8,8 @@ import {
   Phone,
   Mail,
   MapPin,
-
+  ShieldCheck,
+  ExternalLink,
 } from "lucide-react";
 import {
   FaFacebookF,
@@ -250,6 +251,45 @@ export function Footer() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* 2.5. Official Partner Section */}
+        <div className="border-t border-white/10 py-6 md:py-7">
+          <div className="rounded-sm border border-white/15 bg-white/[0.04] px-5 py-4 sm:px-7 sm:py-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+            <div className="flex flex-col items-start text-left gap-1.5">
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-amber-300">
+                <ShieldCheck className="w-3 h-3 text-amber-400" />
+                <span>Official Travel Partner</span>
+              </span>
+              <h4 className="text-sm sm:text-base font-bold text-white tracking-tight">
+                Sundarban Bengal Tourism
+              </h4>
+              <p className="text-xs text-white/70 max-w-md leading-relaxed">
+                Authorized Sundarban eco-safari, luxury river cruise &amp; Hotel Sonar Bangla expedition partner.
+              </p>
+            </div>
+
+            <Link
+              href="https://www.sundarbanbengaltourism.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Visit Sundarban Bengal Tourism"
+              className="group shrink-0 inline-flex items-center gap-3.5 bg-white rounded-sm px-4 py-2.5 shadow-md shadow-black/25 ring-1 ring-white/20 hover:ring-amber-300/80 hover:shadow-xl transition-all duration-300"
+            >
+              <Image
+                src="/assets/images/sundarban-bengal-tourism-logo.webp"
+                alt="Sundarban Bengal Tourism"
+                width={160}
+                height={56}
+                className="h-9 sm:h-11 w-auto object-contain"
+              />
+              <span className="hidden sm:inline-block h-7 w-px bg-slate-200" />
+              <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-bold text-emerald-900 group-hover:text-amber-700 transition-colors whitespace-nowrap">
+                <span>Visit Site</span>
+                <ExternalLink className="w-3 h-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </span>
+            </Link>
           </div>
         </div>
 
