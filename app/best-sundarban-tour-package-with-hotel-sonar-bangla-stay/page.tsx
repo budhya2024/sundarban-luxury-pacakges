@@ -176,33 +176,39 @@ export default function BestPackagePage() {
             {/* Introductory Content: Text on Left, Photo on Right */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-12">
               {/* Left Column: Text Content */}
-              <div className="lg:col-span-7 prose prose-slate max-w-none text-slate-700 text-base sm:text-lg leading-relaxed space-y-4">
-                <p>
-                  A trip to the untouched UNESCO mangroves of the Sundarbans need
-                  not entail sacrificing comfort and luxury in order to experience
-                  these magical forests. This carefully crafted{" "}
-                  <strong className="text-slate-900 font-bold">
-                    Best Sundarban tour package with Hotel Sonar Bangla stay
-                  </strong>{" "}
-                  including a stay at the Hotel Sonar Bangla allows one to enjoy
-                  wildlife adventures along with an oasis by the riverside. Located
-                  in the village of Dulki right by the riverside of the Sundarban
-                  Tiger Reserve, the Hotel Sonar Bangla provides the perfect
-                  retreat within the untamed wildness of the delta.
-                </p>
+              <div className="lg:col-span-7 space-y-4">
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight tracking-tight">
+                  Best Sundarban Tour Package with Hotel Sonar Bangla Stay
+                  Overview
+                </h2>
+                <div className="prose prose-slate max-w-none text-slate-700 text-base sm:text-lg leading-relaxed space-y-4">
+                  <p>
+                    A trip to the untouched UNESCO mangroves of the Sundarbans need
+                    not entail sacrificing comfort and luxury in order to experience
+                    these magical forests. This carefully crafted{" "}
+                    <strong className="text-slate-900 font-bold">
+                      Best Sundarban tour package with Hotel Sonar Bangla stay
+                    </strong>{" "}
+                    including a stay at the Hotel Sonar Bangla allows one to enjoy
+                    wildlife adventures along with an oasis by the riverside. Located
+                    in the village of Dulki right by the riverside of the Sundarban
+                    Tiger Reserve, the Hotel Sonar Bangla provides the perfect
+                    retreat within the untamed wildness of the delta.
+                  </p>
 
-                <p>
-                  Starting from hassle-free transfers from Kolkata all the way to
-                  exciting cruises through the narrow creeks of the delta, this
-                  package is sure to satisfy everyone’s desires.
-                </p>
+                  <p>
+                    Starting from hassle-free transfers from Kolkata all the way to
+                    exciting cruises through the narrow creeks of the delta, this
+                    package is sure to satisfy everyone’s desires.
+                  </p>
 
-                <Link
-                  href="/hotel-sonar-bangla"
-                  className="inline-flex px-6 py-2.5 bg-primary text-white font-semibold rounded-sm shadow-md hover:bg-secondary transition-colors"
-                >
-                  Explore hotel Sonar Bangla
-                </Link>
+                  <Link
+                    href="/hotel-sonar-bangla"
+                    className="inline-flex px-6 py-2.5 bg-primary text-white font-semibold rounded-sm shadow-md hover:bg-secondary transition-colors"
+                  >
+                    Explore hotel Sonar Bangla
+                  </Link>
+                </div>
               </div>
 
               {/* Right Column: Photo */}
@@ -216,6 +222,31 @@ export default function BestPackagePage() {
                   />
                 </div>
               </div>
+            </div>
+
+            <hr className="border-slate-200 my-8 md:my-12" />
+
+            {/* Choosing the Right Tour Experience Section */}
+            <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 sm:p-8 space-y-4 mb-12">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+                How to Choose the Right Sundarban Tour Experience at Hotel
+                Sonar Bangla
+              </h2>
+              <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
+                To optimise your best Sundarban tour package with Hotel Sonar
+                Bangla to determine which will best fit around your time.
+                Sundarban luxury holiday planning A 1 Night/2 Day holiday
+                includes popular activities such as a guided boat tour through
+                the river channels and exploring the area to observe local birds
+                and learn about the mangroves. This option works particularly well
+                for couples and individuals. For families and smaller groups, a
+                2 Nights/3 Days holiday offers a more leisurely option and allows
+                further time to explore and relax. As different Hotel Sonar
+                Bangla holiday package cater for differing requirements, ensure
+                you establish information regarding the daily programme, guest
+                numbers allowed and age ranges for children together with all
+                facilities provided prior to making your booking.
+              </p>
             </div>
 
             <hr className="border-slate-200 my-8 md:my-12" />

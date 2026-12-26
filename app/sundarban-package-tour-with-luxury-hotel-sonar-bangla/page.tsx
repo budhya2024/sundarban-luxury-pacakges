@@ -184,24 +184,29 @@ export default function LuxurySonarBanglaTourPage() {
             {/* Introductory Content: Text on Left, Photo on Right */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-12">
               {/* Left Column: Text Content */}
-              <div className="lg:col-span-7 prose prose-slate max-w-none text-slate-700 text-base sm:text-lg leading-relaxed space-y-4">
-                <p>
-                  Traveling to the largest mangrove forest in the world does not
-                  necessarily mean settling for a compromise in terms of your
-                  comfort and luxury. This is because a{" "}
-                  <strong className="text-slate-900 font-bold">
-                    Sundarban Package Tour with Luxury Hotel Sonar Bangla
-                  </strong>{" "}
-                  gives you a taste of exploring the wilderness while enjoying
-                  high levels of luxury. Hotel Sonar Bangla is located at Dulki,
-                  Gosaba, near the river’s gentle curves.
-                </p>
-                <Link
-                  href="/hotel-sonar-bangla"
-                  className="inline-flex px-6 py-2.5 bg-primary text-white font-semibold rounded-sm shadow-md hover:bg-secondary transition-colors text-sm"
-                >
-                  Explore hotel Sonar Bangla
-                </Link>
+              <div className="lg:col-span-7 space-y-4">
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight tracking-tight">
+                  Sundarban Package Tour with Luxury Hotel Sonar Bangla Overview
+                </h2>
+                <div className="prose prose-slate max-w-none text-slate-700 text-base sm:text-lg leading-relaxed space-y-4">
+                  <p>
+                    Traveling to the largest mangrove forest in the world does not
+                    necessarily mean settling for a compromise in terms of your
+                    comfort and luxury. This is because a{" "}
+                    <strong className="text-slate-900 font-bold">
+                      Sundarban Package Tour with Luxury Hotel Sonar Bangla
+                    </strong>{" "}
+                    gives you a taste of exploring the wilderness while enjoying
+                    high levels of luxury. Hotel Sonar Bangla is located at Dulki,
+                    Gosaba, near the river’s gentle curves.
+                  </p>
+                  <Link
+                    href="/hotel-sonar-bangla"
+                    className="inline-flex px-6 py-2.5 bg-primary text-white font-semibold rounded-sm shadow-md hover:bg-secondary transition-colors text-sm"
+                  >
+                    Explore hotel Sonar Bangla
+                  </Link>
+                </div>
               </div>
 
               {/* Right Column: Photo */}
@@ -215,6 +220,32 @@ export default function LuxurySonarBanglaTourPage() {
                   />
                 </div>
               </div>
+            </div>
+
+            <hr className="border-slate-200 my-8 md:my-12" />
+
+            {/* Riverfront Location Section */}
+            <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 sm:p-8 space-y-4 mb-12">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+                Exploring the Riverfront Location and Natural Surroundings of
+                Hotel Sonar Bangla
+              </h2>
+              <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
+                Hotel Sonar Bangla Sundarban location on the banks of the Dulki
+                River in Gosaba (West Bengal) – on the border of the Sundarbans.
+                Dulki Gosaba Sundarban is one of a number of ‘islands’
+                surrounded by rivers including the Matla. Encircled by a
+                complex system of rivers and channels, Sundarban riverside
+                luxury resort with stunning vistas of the river and surrounding
+                areas. Sonar Bangla riverfront resort, Guests enjoy waking to
+                spectacular views, as well as a pleasant breeze and the sound of
+                birds, while mangroves ebb and flow with the tides. Booking a
+                Sundarban package tour with luxury hotel Sonar Bangla provides
+                privileged access to this unique area where guests can explore
+                and appreciate the stunning natural environment of the world’s
+                largest mangrove area – just outside the door of this exclusive
+                hotel.
+              </p>
             </div>
 
             <hr className="border-slate-200 my-8 md:my-12" />

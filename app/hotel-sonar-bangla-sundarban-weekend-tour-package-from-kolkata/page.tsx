@@ -183,27 +183,32 @@ export default function WeekendTourPackagePage() {
             {/* Introductory Content: Text on Left, Photo on Right */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-12">
               {/* Left Column: Text Content */}
-              <div className="lg:col-span-7 prose prose-slate max-w-none text-slate-700 text-base sm:text-lg leading-relaxed space-y-4">
-                <p>
-                  Enjoy the vacation in the largest mangrove delta of the world
-                  right from the heart of the city. By opting for the{" "}
-                  <strong className="text-slate-900 font-bold">
-                    Hotel Sonar Bangla Sundarban weekend tour package from
-                    Kolkata
-                  </strong>{" "}
-                  which is available in Kolkata, you will have a fantastic
-                  weekend with a perfect combination of fun and relaxation.
-                  Located by the banks of the river Dulki and Gosaba, Hotel
-                  Sonar Bangla ensures you comfortable lodging and adventurous
-                  boat safari
-                </p>
+              <div className="lg:col-span-7 space-y-4">
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight tracking-tight">
+                  Hotel Sonar Bangla Sundarban Weekend Tour Package Overview
+                </h2>
+                <div className="prose prose-slate max-w-none text-slate-700 text-base sm:text-lg leading-relaxed space-y-4">
+                  <p>
+                    Enjoy the vacation in the largest mangrove delta of the world
+                    right from the heart of the city. By opting for the{" "}
+                    <strong className="text-slate-900 font-bold">
+                      Hotel Sonar Bangla Sundarban weekend tour package from
+                      Kolkata
+                    </strong>{" "}
+                    which is available in Kolkata, you will have a fantastic
+                    weekend with a perfect combination of fun and relaxation.
+                    Located by the banks of the river Dulki and Gosaba, Hotel
+                    Sonar Bangla ensures you comfortable lodging and adventurous
+                    boat safari
+                  </p>
 
-                <Link
-                  href="/hotel-sonar-bangla"
-                  className="inline-flex px-6 py-2.5 bg-primary text-white font-semibold rounded-sm shadow-md hover:bg-secondary transition-colors text-sm"
-                >
-                  Explore hotel Sonar Bangla
-                </Link>
+                  <Link
+                    href="/hotel-sonar-bangla"
+                    className="inline-flex px-6 py-2.5 bg-primary text-white font-semibold rounded-sm shadow-md hover:bg-secondary transition-colors text-sm"
+                  >
+                    Explore hotel Sonar Bangla
+                  </Link>
+                </div>
               </div>
 
               {/* Right Column: Photo */}
@@ -217,6 +222,34 @@ export default function WeekendTourPackagePage() {
                   />
                 </div>
               </div>
+            </div>
+
+            <hr className="border-slate-200 my-8 md:my-12" />
+
+            {/* Weekend Travel Planning Section */}
+            <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 sm:p-8 space-y-4 mb-12">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+                Weekend Travel Planning: Managing Time and Departure Schedules
+                for a Sundarban Getaway
+              </h2>
+              <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
+                Most people organise to leave for their Hotel Sonar Bangla
+                Sundarban weekend tour package from Kolkata conveniently and
+                maintain a stress-free holiday programme. Whether travelling by
+                personal vehicle or organised transport, Friday Sundarban tour
+                departure ascertain your meeting place in Kolkata and prepare
+                your luggage the preceding evening. For all Sundarban weekend
+                tour from Kolkata, allow around three hours driving time (and
+                additional time to allow for possible congestion) to reach the
+                harbour. Efficient organisation ensures that you are promptly
+                transferred by boat from Godkhali to Dulki – avoiding any
+                unecessary waiting. Well-organised preparation also enables
+                optimal co-ordination of check-in (from afternoons) and
+                check-out (late mornings on Sundays) together with your return.
+                As popular Sundarban weekend trip planning tend to book up
+                quickly, it is advisable to make your bookings in good time to
+                guarantee both transport and favoured accommodation.
+              </p>
             </div>
 
             <hr className="border-slate-200 my-8 md:my-12" />

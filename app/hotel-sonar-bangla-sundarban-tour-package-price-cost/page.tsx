@@ -265,6 +265,32 @@ export default function SonarBanglaPriceCostPage() {
 
             <hr className="border-slate-200 my-10 md:my-14" />
 
+            {/* Factors Changing Quotation Section */}
+            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-4 mb-16">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+                Factors That Can Change Your Final Hotel Sonar Bangla Tour
+                Package Quotation
+              </h2>
+              <p className="text-slate-700 text-sm sm:text-base leading-relaxed">
+                As mentioned above Sundarban luxury tour cost factors, single
+                guests usually pay more for their Hotel Sonar Bangla room than
+                those sharing. Further guests and/or an additional bed will
+                alter the total price of your Hotel Sonar Bangla Sundarban tour
+                package price. Child prices vary according to specific age
+                ranges – information on which should be obtained prior to
+                booking. Preference for private or organised vehicles also
+                affects the cost of your Hotel Sonar Bangla booking cost.
+                Furthermore, particular dates, room availability and busy
+                seasons affect prices. Always verify whether applicable taxes
+                and licences together with any other facilities and special
+                provisions are included and obtain a firm statement of your
+                Hotel Sonar Bangla package quotation price prior to completing
+                your booking.
+              </p>
+            </div>
+
+            <hr className="border-slate-200 my-10 md:my-14" />
+
             {/* H2 Section: Breakdown (Top Photo + Bottom Text Content 4 Boxes Grid) */}
             <div className="space-y-8 mb-16">
               <div className="max-w-3xl space-y-3">

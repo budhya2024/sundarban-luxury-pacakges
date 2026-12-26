@@ -9,6 +9,7 @@ import { AdminProvider } from "@/context/AdminContext";
 import { ConfirmProvider } from "@/context/ConfirmContext";
 
 import { WinterOfferModal } from "@/components/shared/WinterOfferModal";
+import { SnowfallEffect } from "@/components/shared/SnowfallEffect";
 
 export function AppLayoutWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -23,6 +24,7 @@ export function AppLayoutWrapper({ children }: { children: React.ReactNode }) {
           </div>
         ) : (
           <>
+            <SnowfallEffect />
             <Header />
             <main className="flex-1">{children}</main>
             <Footer />
